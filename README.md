@@ -8,11 +8,19 @@ This template is suited for:
 - Agencies needing a multilingual Astro starter
 - Developers who want a clean Astro + CMS architecture
 
-## Live Demo
+## 🚀 Live Demo
 
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-Visit%20Site-blue?style=for-the-badge)](https://buildframe-astro-private.vercel.app/en)
 
-## Features
+## ☕ Support
+
+If this project saved you time or inspired your own work, you can support my open-source efforts:
+
+[![Buy Me A Coffee](https://img.shields.io/badge/Buy%20me%20a%20coffee-FFDD00?style=flat-square&logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/yourdevangel)
+
+---
+
+## ✨ Features
 
 ### Multilingual
 - English (`/en`) and Greek (`/el`)
