@@ -1,0 +1,35 @@
+tagline: Χτίζουμε ποιοτικές κατοικίες και χώρους σε όλη την Ελλάδα από το 2009.
+note: 'Demo ιστότοπος. Όλες οι επωνυμίες, πρόσωπα, έργα και στοιχεία επικοινωνίας είναι πλήρως φανταστικά και χρησιμοποιούνται αποκλειστικά για σκοπούς παρουσίασης.'
+titles:
+  quickLinks: Γρήγοροι σύνδεσμοι
+  services: Τομείς υπηρεσιών
+  certifications: Πιστοποιήσεις
+creditPrefix: Υλοποιήθηκε από
+creditLabel: Angelos Isoufi
+creditHref: https://www.linkedin.com/in/aggelosisoufi/
+badges:
+  - ISO 9001:2015
+  - ISO 14001:2015
+  - ΚΕΔΕ Certified
+navigation:
+  - key: home
+    label: Αρχική σελίδα
+    href: /el
+  - key: about
+    label: Σχετικά με την εταιρεία
+    href: /el/about
+  - key: services
+    label: Όλες οι υπηρεσίες
+    href: /el/services
+  - key: projects
+    label: Όλα τα έργα
+    href: /el/projects
+  - key: calculator
+    label: Υπολογισμός Κόστους
+    href: /el/calculator
+  - key: contact
+    label: Σελίδα επικοινωνίας
+    href: /el/contact
+  - key: privacy
+    label: Πολιτική απορρήτου
+    href: /el/privacy

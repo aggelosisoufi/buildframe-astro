@@ -1,0 +1,72 @@
+slug: harbor-view-townhomes
+featured: true
+title: Harbor View Townhomes
+summary: Φανταστικό συγκρότημα κατοικιών για δοκιμαστικά σενάρια portfolio.
+description:
+  - Το δείγμα έργου παρουσιάζει επαναλαμβανόμενη ροή κατοικίας από άδειες μέχρι παράδοση.
+  - Όλα τα visuals είναι generated project visuals και τα τεχνικά στοιχεία είναι ενδεικτικά.
+location: Harbor District
+year: '2026'
+category: Κατοικίες
+workType: Νέα Κατασκευή
+cover:
+  image: "@assets/images/harbor-view-townhomes/cover/image.jpg"
+  alt: project visual κεντρική εικόνα για Harbor View Townhomes
+highlights:
+  - Πρότυπο πακέτο αδειοδότησης
+  - Αποδοτική ακολουθία φέροντος οργανισμού και κελύφους
+  - Checklist παράδοσης με ορόσημα ελέγχου
+infoBlocks:
+  - title: Λεπτομέρειες
+    items:
+      - icon: mdi:ruler-square
+        text: 4 κατοικίες
+      - icon: mdi:calendar-outline
+        text: 'Κύκλος παράδοσης: 11 μήνες'
+      - icon: mdi:flash-outline
+        text: Στόχος ενεργειακής κλάσης A
+  - title: Χώροι
+    items:
+      - icon: mdi:plus
+        text: 'Ισόγειο: Open plan καθιστικό'
+      - icon: mdi:plus
+        text: 'Άνω επίπεδο: Υπνοδωμάτια και λουτρά'
+      - icon: mdi:plus
+        text: 'Δώμα: Η/Μ και ταράτσα'
+  - title: Χαρακτηριστικά
+    items:
+      - icon: mdi:leaf
+        text: Ενδεικτικά συστήματα χαμηλής κατανάλωσης
+      - icon: mdi:air-conditioner
+        text: Ζώνες θέρμανσης και ψύξης
+      - icon: mdi:shield-check-outline
+        text: Έλεγχοι ποιότητας ανά φάση
+slider:
+  - image: "@assets/images/harbor-view-townhomes/slider/0/image.jpg"
+    alt: Harbor View Townhomes slider 1 project visual
+  - image: "@assets/images/harbor-view-townhomes/slider/1/image.jpg"
+    alt: Harbor View Townhomes slider 2 project visual
+  - image: "@assets/images/harbor-view-townhomes/slider/2/image.jpg"
+    alt: Harbor View Townhomes slider 3 project visual
+  - image: "@assets/images/harbor-view-townhomes/slider/3/image.jpg"
+    alt: Harbor View Townhomes slider 4 project visual
+  - image: "@assets/images/harbor-view-townhomes/slider/4/image.jpg"
+    alt: Harbor View Townhomes slider 5 project visual
+  - image: "@assets/images/harbor-view-townhomes/slider/5/image.jpg"
+    alt: Harbor View Townhomes slider 6 project visual
+gallery:
+  - image: "@assets/images/harbor-view-townhomes/gallery/0/image.jpg"
+    alt: Harbor View Townhomes gallery image 1 project visual
+  - image: "@assets/images/harbor-view-townhomes/gallery/1/image.jpg"
+    alt: Harbor View Townhomes gallery image 2 project visual
+  - image: "@assets/images/harbor-view-townhomes/gallery/2/image.jpg"
+    alt: Harbor View Townhomes gallery image 3 project visual
+  - image: "@assets/images/harbor-view-townhomes/gallery/3/image.jpg"
+    alt: Harbor View Townhomes gallery image 4 project visual
+  - image: "@assets/images/harbor-view-townhomes/gallery/4/image.jpg"
+    alt: Harbor View Townhomes gallery image 5 project visual
+  - image: "@assets/images/harbor-view-townhomes/gallery/5/image.jpg"
+    alt: Harbor View Townhomes gallery image 6 project visual
+status: published
+updatedAt: '2026-02-28'
+pubDate: '2026-02-20'

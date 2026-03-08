@@ -1,0 +1,219 @@
+---
+import Layout from "src/layouts/Layout.astro";
+import Metadata from "src/components/Metadata.astro";
+import Header from "src/components/Header.astro";
+import Footer from "src/components/Footer.astro";
+import ProjectDetail from "src/components/ProjectDetail.astro";
+
+import {
+  getNavigation,
+  getProjectStaticPaths,
+  getProjects,
+  getServices,
+  getSiteSettings,
+  mapProjectSummary,
+  mapServiceSummary,
+  pickLocalized,
+  pickLocalizedArray,
+} from "src/lib/content";
+
+export async function getStaticPaths() {
+  return getProjectStaticPaths("en");
+}
+
+const locale = (Astro.currentLocale ?? "en") as "en" | "el";
+const settings = await getSiteSettings(locale);
+const navigation = await getNavigation(locale);
+const services = await getServices(locale, { publishedOnly: true });
+const slug = Astro.params.slug;
+if (!slug) {
+  return Astro.redirect(`/${locale}/projects`);
+}
+
+const allProjects = await getProjects(locale, { publishedOnly: true });
+const project = allProjects.find((entry) => entry.data.slug === slug);
+if (!project) {
+  return Astro.redirect(`/${locale}/projects`);
+}
+
+const servicesSorted = services
+  .slice()
+  .sort((a, b) => (a.data.order ?? 0) - (b.data.order ?? 0));
+const serviceSummaries = servicesSorted.map((entry) =>
+  mapServiceSummary(entry, locale),
+);
+
+const title = pickLocalized(project.data.title, locale);
+const summary = pickLocalized(project.data.summary, locale);
+const description = pickLocalizedArray(project.data.description, locale);
+const location = project.data.location
+  ? pickLocalized(project.data.location, locale)
+  : undefined;
+const year = project.data.year;
+const category = project.data.category
+  ? pickLocalized(project.data.category, locale)
+  : undefined;
+const workType = project.data.workType
+  ? pickLocalized(project.data.workType, locale)
+  : undefined;
+const highlights = project.data.highlights
+  ? pickLocalizedArray(project.data.highlights, locale)
+  : undefined;
+const coverImage = project.data.cover?.image;
+const coverAlt = project.data.cover?.alt
+  ? pickLocalized(project.data.cover.alt, locale)
+  : undefined;
+const slider = project.data.slider?.map((item) => ({
+  image: item.image,
+  alt: pickLocalized(item.alt, locale),
+}));
+const beforeAfter = project.data.beforeAfter
+  ? {
+      before: project.data.beforeAfter.before,
+      after: project.data.beforeAfter.after,
+      beforeAlt: pickLocalized(project.data.beforeAfter.beforeAlt, locale),
+      afterAlt: pickLocalized(project.data.beforeAfter.afterAlt, locale),
+    }
+  : undefined;
+const gallery = project.data.gallery?.map((item) => ({
+  image: item.image,
+  alt: pickLocalized(item.alt, locale),
+  caption: item.caption ? pickLocalized(item.caption, locale) : undefined,
+  isBefore: item.isBefore,
+  isAfter: item.isAfter,
+}));
+
+const infoBlocks = project.data.infoBlocks?.map((block) => ({
+  title: pickLocalized(block.title, locale),
+  items: block.items.map((item) => ({
+    icon: item.icon,
+    text: pickLocalized(item.text, locale),
+  })),
+}));
+const currentCategory = project.data.category
+  ? pickLocalized(project.data.category, locale)
+  : undefined;
+const currentWorkType = project.data.workType
+  ? pickLocalized(project.data.workType, locale)
+  : undefined;
+
+const relatedProjects = allProjects
+  .filter((entry) => entry.data.slug !== project.data.slug)
+  .map((entry) => {
+    const entryCategory = entry.data.category
+      ? pickLocalized(entry.data.category, locale)
+      : undefined;
+    const entryWorkType = entry.data.workType
+      ? pickLocalized(entry.data.workType, locale)
+      : undefined;
+
+    const score =
+      (entry.data.featured ? 1 : 0) +
+      (currentCategory && entryCategory === currentCategory ? 2 : 0) +
+      (currentWorkType && entryWorkType === currentWorkType ? 1 : 0);
+
+    return { entry, score };
+  })
+  .sort((a, b) => b.score - a.score)
+  .slice(0, 3)
+  .map(({ entry }) => mapProjectSummary(entry, locale));
+
+const footerNav = settings.footer.navigation;
+const socialLinks = [
+  { name: "mdi:facebook", href: settings.ui.social.facebookHref, label: settings.ui.social.facebookLabel },
+  { name: "mdi:instagram", href: settings.ui.social.instagramHref, label: settings.ui.social.instagramLabel },
+  { name: "mdi:linkedin", href: settings.ui.social.linkedinHref, label: settings.ui.social.linkedinLabel },
+  { name: "mdi:youtube", href: settings.ui.social.youtubeHref, label: settings.ui.social.youtubeLabel },
+];
+
+const footerBadges = settings.footer.badges;
+
+const footerTitles = settings.footer.titles;
+
+const seo = {
+  title: `${title} | ${settings.brand.name}`,
+  description: summary,
+  siteName: settings.brand.name,
+  openGraphImage: settings.seo.openGraphImage,
+  robots: settings.seo.robots,
+};
+---
+
+<Layout>
+  <head slot="head">
+    <Metadata seo={seo} />
+  </head>
+
+  <Header
+    brandName={settings.brand.name}
+    brandTagline={settings.brand.tagline}
+    brandLogo={settings.brand.logo}
+    brandLogoAlt={settings.brand.logoAlt}
+    homeHref={`/${locale}`}
+    navItems={navigation.items}
+    services={serviceSummaries}
+    cta={navigation.cta}
+    menuLabel={settings.ui.menuLabel}
+    closeLabel={settings.ui.closeLabel}
+  />
+
+  <main>
+    <ProjectDetail
+      title={title}
+      summary={summary}
+      description={description}
+      location={location}
+      year={year}
+      category={category}
+      workType={workType}
+      highlights={highlights}
+      coverImage={coverImage}
+      coverAlt={coverAlt}
+      slider={slider}
+      beforeAfter={beforeAfter}
+      gallery={gallery}
+      infoBlocks={infoBlocks}
+      relatedProjects={relatedProjects}
+      relatedProjectsLabel={settings.ui.relatedProjectsLabel}
+      relatedCtaLabel={settings.ui.viewProjectLabel}
+      projectInfoLabel={settings.ui.projectInfoLabel}
+      showMoreLabel={settings.ui.showMoreLabel}
+      showLessLabel={settings.ui.showLessLabel}
+      previousImageLabel={settings.ui.galleryControls.previous}
+      nextImageLabel={settings.ui.galleryControls.next}
+      backLabel={settings.ui.backLabel}
+      backHref={`/${locale}/projects`}
+      atAGlanceLabel={settings.ui.atAGlanceLabel}
+      highlightsLabel={settings.ui.highlightsLabel}
+      galleryLabel={settings.ui.galleryLabel}
+      beforeLabel={settings.ui.beforeLabel}
+      afterLabel={settings.ui.afterLabel}
+    />
+  </main>
+
+  <Footer
+    brandName={settings.brand.name}
+    tagline={settings.footer.tagline}
+    brandLogo={settings.brand.logo}
+    brandLogoAlt={settings.brand.logoAlt}
+    note={settings.footer.note}
+    navigation={footerNav}
+    quickLinksTitle={footerTitles.quickLinks}
+    servicesTitle={footerTitles.services}
+    certificationsTitle={footerTitles.certifications}
+    creditPrefix={settings.footer.creditPrefix}
+    creditLabel={settings.footer.creditLabel}
+    creditHref={settings.footer.creditHref}
+    socialLinks={socialLinks}
+    badges={footerBadges}
+    services={serviceSummaries}
+    phone={settings.brand.phone}
+    email={settings.brand.email}
+  />
+</Layout>
+
+<style is:global>
+  body {
+    background: #ffffff;
+  }
+</style>

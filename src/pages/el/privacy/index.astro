@@ -1,0 +1,216 @@
+---
+import Layout from "src/layouts/Layout.astro";
+import Metadata from "src/components/Metadata.astro";
+import Header from "src/components/Header.astro";
+import Footer from "src/components/Footer.astro";
+import PageHero from "src/components/PageHero.astro";
+import privacyHeroImage from "@assets/images/site/privacy-hero.jpg";
+
+import {
+  getLegal,
+  getNavigation,
+  getServices,
+  getSiteSettings,
+  mapServiceSummary,
+} from "src/lib/content";
+
+const locale = (Astro.currentLocale ?? "el") as "en" | "el";
+const settings = await getSiteSettings(locale);
+const navigation = await getNavigation(locale);
+const services = await getServices(locale, { publishedOnly: true });
+const legal = await getLegal(locale);
+const homeLabel = settings.ui.homeLabel;
+
+const servicesSorted = services
+  .slice()
+  .sort((a, b) => (a.data.order ?? 0) - (b.data.order ?? 0));
+const serviceSummaries = servicesSorted.map((entry) =>
+  mapServiceSummary(entry, locale),
+);
+
+const privacy = legal?.privacy;
+const privacyTitle = privacy?.title ?? settings.ui.privacyLabel;
+
+const footerNav = settings.footer.navigation;
+const socialLinks = [
+  { name: "mdi:facebook", href: settings.ui.social.facebookHref, label: settings.ui.social.facebookLabel },
+  { name: "mdi:instagram", href: settings.ui.social.instagramHref, label: settings.ui.social.instagramLabel },
+  { name: "mdi:linkedin", href: settings.ui.social.linkedinHref, label: settings.ui.social.linkedinLabel },
+  { name: "mdi:youtube", href: settings.ui.social.youtubeHref, label: settings.ui.social.youtubeLabel },
+];
+
+const footerBadges = settings.footer.badges;
+
+const footerTitles = settings.footer.titles;
+
+const seo = {
+  title: `${privacyTitle} | ${settings.brand.name}`,
+  description: privacy?.intro ?? settings.seo.description,
+  siteName: settings.brand.name,
+  openGraphImage: settings.seo.openGraphImage,
+  robots: settings.seo.robots,
+};
+---
+
+<Layout>
+  <head slot="head">
+    <Metadata seo={seo} />
+  </head>
+
+  <Header
+    brandName={settings.brand.name}
+    brandTagline={settings.brand.tagline}
+    brandLogo={settings.brand.logo}
+    brandLogoAlt={settings.brand.logoAlt}
+    homeHref={`/${locale}`}
+    navItems={navigation.items}
+    services={serviceSummaries}
+    cta={navigation.cta}
+    menuLabel={settings.ui.menuLabel}
+    closeLabel={settings.ui.closeLabel}
+    variant="default"
+    backgroundColor="var(--color-surface)"
+  />
+
+  <main class="privacy-page">
+    <PageHero
+      title={privacyTitle}
+      image={privacyHeroImage}
+      imageAlt="Φωτογραφία εργοταξίου"
+      breadcrumbs={[
+        { label: homeLabel, href: `/${locale}` },
+        { label: privacyTitle },
+      ]}
+      showIntroCard={true}
+      introText={privacy?.intro}
+    />
+
+    <section class="section privacy-content" data-reveal>
+      <div class="container privacy-prose">
+        {privacy?.updated ? (
+          <p class="privacy-updated">
+            <span class="tag">{privacy.updated}</span>
+          </p>
+        ) : null}
+
+        {privacy?.sections?.length
+          ? privacy.sections.map((section, index) => (
+              <article class="privacy-section">
+                <h2>{index + 1}. {section.title}</h2>
+                {section.paragraphs.map((paragraph) => (
+                  <p>{paragraph}</p>
+                ))}
+                {section.list && section.list.length > 0 ? (
+                  <ul class="privacy-list">
+                    {section.list.map((item) => (
+                      <li>{item}</li>
+                    ))}
+                  </ul>
+                ) : null}
+              </article>
+            ))
+          : null}
+      </div>
+    </section>
+  </main>
+
+  <Footer
+    brandName={settings.brand.name}
+    tagline={settings.footer.tagline}
+    brandLogo={settings.brand.logo}
+    brandLogoAlt={settings.brand.logoAlt}
+    note={settings.footer.note}
+    navigation={footerNav}
+    quickLinksTitle={footerTitles.quickLinks}
+    servicesTitle={footerTitles.services}
+    certificationsTitle={footerTitles.certifications}
+    creditPrefix={settings.footer.creditPrefix}
+    creditLabel={settings.footer.creditLabel}
+    creditHref={settings.footer.creditHref}
+    socialLinks={socialLinks}
+    badges={footerBadges}
+    services={serviceSummaries}
+    phone={settings.brand.phone}
+    email={settings.brand.email}
+  />
+</Layout>
+
+<style is:global>
+  body {
+    background: #ffffff;
+  }
+</style>
+
+<style>
+  .privacy-page {
+    background: #ffffff;
+  }
+
+  .privacy-page .page-hero-inner {
+    padding: 5.25rem 0 3.25rem;
+  }
+
+  .privacy-page .page-intro {
+    margin-top: 0;
+    padding: 0 0 1.25rem;
+  }
+
+  .privacy-page .page-intro-card {
+    max-width: 78ch;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    padding: 0;
+  }
+
+  .privacy-page .page-intro-card p {
+    color: rgba(27, 25, 22, 0.72);
+    font-size: 1.05rem;
+  }
+
+  .privacy-content {
+    padding-top: 1.1rem;
+  }
+
+  .privacy-prose {
+    display: grid;
+    gap: 1.6rem;
+    max-width: 92ch;
+  }
+
+  .privacy-updated {
+    margin: 0;
+  }
+
+  .privacy-section {
+    display: grid;
+    gap: 1rem;
+    padding-top: 1.4rem;
+    border-top: 1px solid rgba(27, 25, 22, 0.1);
+  }
+
+  .privacy-section:first-of-type {
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .privacy-section h2 {
+    font-family: var(--font-h2);
+    font-size: clamp(1.1rem, 1.65vw, 1.5rem);
+    line-height: 1.25;
+    color: rgba(27, 25, 22, 0.95);
+  }
+
+  .privacy-section p {
+    color: rgba(27, 25, 22, 0.72);
+    max-width: 80ch;
+  }
+
+  .privacy-list {
+    margin: 0;
+    padding-left: 1.15rem;
+    display: grid;
+    gap: 0.4rem;
+    color: rgba(27, 25, 22, 0.72);
+  }
+</style>

@@ -1,0 +1,259 @@
+---
+import { Image } from "astro:assets";
+import { Icon } from "astro-icon/components";
+import type { ProjectData } from "src/types/content";
+
+interface Props {
+  id?: string;
+  title: string;
+  description: string;
+  ctaLabel: string;
+  projects: ProjectData[];
+}
+
+const { id = "our-work", title, description, ctaLabel, projects } = Astro.props as Props;
+const featuredWork = projects.slice(0, 3);
+---
+
+<section id={id} class="section home-work">
+  <div class="container stack home-work-head">
+    <div class="stack-tight">
+      <h2>{title}</h2>
+      <p>{description}</p>
+    </div>
+  </div>
+
+  <div class="home-work-showcase">
+    {featuredWork.map((project, index) => (
+      <div class="home-work-card-wrap">
+        <article class:list={["home-work-card", index % 2 === 1 && "home-work-card--dark"]}>
+          <div class="home-work-card-media">
+            {project.image ? (
+              <Image
+                src={project.image}
+                alt={project.imageAlt ?? project.title}
+                loading="lazy"
+                decoding="async"
+                widths={[640, 960, 1400]}
+                sizes="(max-width: 900px) 100vw, 75vw"
+              />
+            ) : (
+              <span class="home-work-placeholder">{project.title}</span>
+            )}
+            <span class="home-work-card-overlay" aria-hidden="true"></span>
+          </div>
+
+          <div class="home-work-card-content">
+            <span class="home-work-step">{String(index + 1).padStart(2, "0")}</span>
+            <h3>{project.title}</h3>
+            <p>{project.summary}</p>
+            <a class="home-work-link" href={project.href} aria-label={`${ctaLabel}: ${project.title}`}>
+              {`${ctaLabel}: ${project.title}`}
+              <span class="home-work-link-icon" aria-hidden="true">
+                <Icon name="mdi:arrow-right" />
+              </span>
+            </a>
+          </div>
+        </article>
+      </div>
+    ))}
+  </div>
+</section>
+
+<style>
+  .home-work {
+    background: var(--color-surface);
+  }
+
+  .home-work-head {
+    text-align: center;
+    justify-items: center;
+  }
+
+  .home-work-head p {
+    max-width: 64ch;
+  }
+
+  .home-work-showcase {
+    margin-top: clamp(1.5rem, 2vw, 2rem);
+  }
+
+  .home-work-card-wrap {
+    position: sticky;
+    top: 0;
+    min-height: auto;
+    display: flex;
+    justify-content: center;
+    padding: 1rem;
+  }
+
+  .home-work-card {
+    display: grid;
+    position: relative;
+    width: 100%;
+    min-height: min(74vh, 640px);
+    border-radius: 26px;
+    overflow: hidden;
+    box-shadow: 0 34px 64px rgba(19, 16, 14, 0.24);
+    text-decoration: none;
+    color: #fefbf6;
+    background: #181513;
+  }
+
+  .home-work-card-media,
+  .home-work-card-media :global(img),
+  .home-work-card-overlay {
+    position: absolute;
+    inset: 0;
+  }
+
+  .home-work-card-media :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .home-work-card-overlay {
+    background:
+      linear-gradient(180deg, rgba(0, 0, 0, 0.08), rgba(0, 0, 0, 0.72)),
+      radial-gradient(circle at 25% 20%, rgba(255, 255, 255, 0.28), transparent 45%);
+    pointer-events: none;
+  }
+
+  .home-work-card-content {
+    position: relative;
+    z-index: 1;
+    width: min(540px, 86%);
+    margin: auto 0 clamp(1.3rem, 3vw, 2rem) clamp(1.2rem, 3vw, 2rem);
+    display: grid;
+    gap: 0.75rem;
+    text-shadow: 0 14px 24px rgba(0, 0, 0, 0.35);
+  }
+
+  .home-work-step {
+    font-size: 0.68rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.75);
+  }
+
+  .home-work-card h3 {
+    color: #ffffff;
+    font-size: clamp(1.8rem, 3.1vw, 2.9rem);
+    line-height: 1.1;
+  }
+
+  .home-work-card p {
+    color: rgba(249, 244, 237, 0.9);
+    max-width: 40ch;
+  }
+
+  .home-work-link {
+    width: fit-content;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.5rem 0.85rem;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.34);
+    background: rgba(16, 15, 14, 0.6);
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+  }
+
+  .home-work-link-icon {
+    width: 18px;
+    height: 18px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.18s ease;
+  }
+
+  .home-work-link-icon :global(svg) {
+    width: 18px;
+    height: 18px;
+    display: block;
+  }
+
+  .home-work-card:hover .home-work-link,
+  .home-work-card:focus-visible .home-work-link {
+    transform: translateY(-1px);
+    background: rgba(16, 15, 14, 0.72);
+    border-color: rgba(255, 255, 255, 0.46);
+  }
+
+  .home-work-link:focus-visible {
+    outline: 3px solid rgba(242, 163, 58, 0.38);
+    outline-offset: 3px;
+  }
+
+  .home-work-card:hover .home-work-link-icon,
+  .home-work-card:focus-visible .home-work-link-icon {
+    transform: translateX(4px);
+  }
+
+  .home-work-card--dark {
+    color: #fefbf6;
+  }
+
+  .home-work-placeholder {
+    position: absolute;
+    inset: auto 1.25rem 1.25rem 1.25rem;
+    z-index: 1;
+    font-size: 0.8rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.9);
+  }
+
+  @media (min-width: 901px) {
+    .home-work-card-wrap {
+      min-height: 100vh;
+      padding: clamp(1rem, 4vw, 7rem);
+    }
+
+    .home-work-card {
+      width: 75%;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .home-work-card-wrap {
+      position: relative;
+      top: auto;
+      min-height: auto;
+      display: block;
+      padding: 0 1rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .home-work-card {
+      min-height: 68vh;
+      border-radius: 18px;
+    }
+
+    .home-work-card-content {
+      width: 92%;
+      margin: auto 0 1rem 1rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .home-work-link,
+    .home-work-link-icon {
+      transition: none;
+    }
+
+    .home-work-card:hover .home-work-link,
+    .home-work-card:focus-visible .home-work-link,
+    .home-work-card:hover .home-work-link-icon,
+    .home-work-card:focus-visible .home-work-link-icon {
+      transform: none;
+    }
+  }
+</style>

@@ -1,0 +1,956 @@
+---
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import { Icon } from "astro-icon/components";
+import type { ProjectData } from "src/types/content";
+import ProjectsGrid from "src/components/ProjectsGrid.astro";
+
+interface GalleryItem {
+  image: ImageMetadata;
+  alt: string;
+  caption?: string;
+  isBefore?: boolean;
+  isAfter?: boolean;
+}
+
+interface SliderItem {
+  image: ImageMetadata;
+  alt: string;
+}
+
+interface InfoItem {
+  icon?: string;
+  text: string;
+}
+
+interface InfoBlock {
+  title: string;
+  items: InfoItem[];
+}
+
+interface Props {
+  title: string;
+  summary: string;
+  description: string[];
+  location?: string;
+  year?: string;
+  workType?: string;
+  category?: string;
+  highlights?: string[];
+  coverImage?: ImageMetadata;
+  coverAlt?: string;
+  slider?: SliderItem[];
+  gallery?: GalleryItem[];
+  infoBlocks?: InfoBlock[];
+  relatedProjects?: ProjectData[];
+  relatedProjectsLabel: string;
+  relatedCtaLabel: string;
+  projectInfoLabel: string;
+  showMoreLabel: string;
+  showLessLabel: string;
+  previousImageLabel: string;
+  nextImageLabel: string;
+  beforeAfter?: {
+    before: ImageMetadata;
+    after: ImageMetadata;
+    beforeAlt: string;
+    afterAlt: string;
+  };
+  backLabel: string;
+  backHref: string;
+  atAGlanceLabel: string;
+  highlightsLabel: string;
+  galleryLabel: string;
+  beforeLabel: string;
+  afterLabel: string;
+}
+
+const {
+  title,
+  summary,
+  description,
+  location,
+  year,
+  workType,
+  category,
+  highlights,
+  coverImage,
+  coverAlt,
+  slider,
+  gallery,
+  beforeAfter,
+  backLabel,
+  backHref,
+  atAGlanceLabel,
+  highlightsLabel,
+  galleryLabel,
+  beforeLabel,
+  afterLabel,
+  infoBlocks,
+  relatedProjects,
+  relatedProjectsLabel,
+  relatedCtaLabel,
+  projectInfoLabel,
+  showMoreLabel,
+  showLessLabel,
+  previousImageLabel,
+  nextImageLabel,
+} = Astro.props;
+
+const defaultInfoItems = [
+  location ? { icon: "mdi:map-marker-outline", text: location } : null,
+  year ? { icon: "mdi:calendar-outline", text: year } : null,
+  category ? { icon: "mdi:home-outline", text: category } : null,
+  workType ? { icon: "mdi:hammer-screwdriver", text: workType } : null,
+].filter(Boolean) as InfoItem[];
+
+const infoLabel = projectInfoLabel;
+const highlightItems = (highlights ?? []).map((text) => ({
+  icon: "mdi:check",
+  text,
+}));
+const infoSections: InfoBlock[] = [
+  ...(defaultInfoItems.length ? [{ title: infoLabel, items: defaultInfoItems }] : []),
+  ...(infoBlocks ?? []),
+  ...(highlightItems.length
+    ? [
+        {
+          title: highlightsLabel,
+          items: highlightItems,
+        },
+      ]
+    : []),
+].filter((block) => block.items.length > 0);
+
+const sliderItems = slider ?? [];
+const hasSlider = sliderItems.length > 0;
+const placeholderSlides = Array.from({ length: 6 }, (_, index) => ({
+  label: `${title} ${index + 1}`,
+}));
+const slideCount = hasSlider ? sliderItems.length : placeholderSlides.length;
+const scrollerDuration = Math.max(60, slideCount * 10);
+
+const galleryItems = gallery ?? [];
+const galleryLimit = 6;
+const galleryHasToggle = galleryItems.length > galleryLimit;
+const galleryMoreLabel = showMoreLabel;
+const galleryLessLabel = showLessLabel;
+const relatedLabel = relatedProjectsLabel;
+const relatedLinkLabel = relatedCtaLabel;
+---
+
+<section class="project-scroller" data-project-scroller>
+  <div class="project-scroller-viewport" data-scroller-viewport>
+    <div
+      class="project-scroller-track"
+      data-scroller-track
+      style={`--duration: ${scrollerDuration}s`}
+    >
+      {hasSlider
+        ? sliderItems.map((item, index) => (
+            <figure class="project-scroller-slide" data-scroller-slide>
+              <Image src={item.image} alt={item.alt} loading={index < 2 ? "eager" : "lazy"} />
+            </figure>
+          ))
+        : placeholderSlides.map((item) => (
+            <div class="project-scroller-slide project-scroller-placeholder" data-scroller-slide>
+              <span>{item.label}</span>
+            </div>
+          ))}
+      {hasSlider
+        ? sliderItems.map((item, index) => (
+            <figure class="project-scroller-slide" data-scroller-slide>
+              <Image
+                src={item.image}
+                alt={item.alt}
+                loading={index < 2 ? "eager" : "lazy"}
+              />
+            </figure>
+          ))
+        : placeholderSlides.map((item) => (
+            <div class="project-scroller-slide project-scroller-placeholder" data-scroller-slide>
+              <span>{item.label}</span>
+            </div>
+          ))}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container stack">
+    <a class="link-arrow project-back-link" href={backHref}>
+      <span class="project-back-icon" aria-hidden="true">
+        <Icon name="mdi:arrow-left" />
+      </span>
+      <span aria-hidden="true">←</span>
+      {backLabel}
+    </a>
+
+    <div class="project-detail-layout" data-reveal>
+      {infoSections.length ? (
+        <aside class="project-detail-aside">
+          {infoSections.map((block, index) => (
+            <section class="project-info-block">
+              <div class="project-info-heading">
+                {index === 0 ? <span class="tag">{atAGlanceLabel}</span> : null}
+                <h3 class="project-info-title">{block.title}</h3>
+              </div>
+              <ul class="project-info-list">
+                {block.items.map((item) => (
+                  <li class="project-info-row">
+                    <span class="project-info-icon" aria-hidden="true">
+                      {item.icon ? <Icon name={item.icon} /> : null}
+                    </span>
+                    <span class="project-info-text">{item.text}</span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))}
+        </aside>
+      ) : null}
+
+      <div class="project-detail-main stack">
+        <header class="project-detail-header stack-tight">
+          <h1>{title}</h1>
+          <p class="project-detail-summary">
+            <span
+              class="project-detail-summary-quote project-detail-summary-quote--start"
+              aria-hidden="true"
+              >&ldquo;</span>
+            {summary}
+            <span
+              class="project-detail-summary-quote project-detail-summary-quote--end"
+              aria-hidden="true"
+              >&rdquo;</span>
+          </p>
+        </header>
+
+        <div class="project-lead">
+          <div class="project-lead-media">
+            {coverImage ? (
+              <Image src={coverImage} alt={coverAlt ?? title} />
+            ) : (
+              <div class="hero-visual">
+                <span class="hero-visual-tag">{title}</span>
+              </div>
+            )}
+          </div>
+
+          <div class="project-lead-copy stack-tight">
+            {description.map((paragraph) => (
+              <p>{paragraph}</p>
+            ))}
+          </div>
+        </div>
+
+        {infoSections.length ? (
+          <div class="project-mobile-info">
+            {infoSections.map((block, index) => (
+              <section class="project-info-block">
+                <div class="project-info-heading">
+                  {index === 0 ? <span class="tag">{atAGlanceLabel}</span> : null}
+                  <h3 class="project-info-title">{block.title}</h3>
+                </div>
+                <ul class="project-info-list">
+                  {block.items.map((item) => (
+                    <li class="project-info-row">
+                      <span class="project-info-icon" aria-hidden="true">
+                        {item.icon ? <Icon name={item.icon} /> : null}
+                      </span>
+                      <span class="project-info-text">{item.text}</span>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ))}
+          </div>
+        ) : null}
+
+        {galleryItems.length > 0 || beforeAfter ? (
+          <div class="stack project-gallery" data-project-gallery data-gallery-limit={galleryLimit}>
+            <div class="project-section-heading">
+              <h3>{galleryLabel}</h3>
+            </div>
+            {beforeAfter ? (
+              <div class="grid grid-2">
+                <figure class="gallery-item">
+                  <Image src={beforeAfter.before} alt={beforeAfter.beforeAlt} />
+                  <figcaption class="tag">{beforeLabel}</figcaption>
+                </figure>
+                <figure class="gallery-item">
+                  <Image src={beforeAfter.after} alt={beforeAfter.afterAlt} />
+                  <figcaption class="tag">{afterLabel}</figcaption>
+                </figure>
+              </div>
+            ) : null}
+
+            {galleryItems.length > 0 ? (
+              <div class="project-gallery-grid" data-gallery-grid>
+                {galleryItems.map((item, index) => (
+                  <figure class="project-gallery-item" data-gallery-item hidden={index >= galleryLimit}>
+                    <Image src={item.image} alt={item.alt} />
+                    {item.caption ? <figcaption class="tag">{item.caption}</figcaption> : null}
+                  </figure>
+                ))}
+              </div>
+            ) : null}
+
+            {galleryItems.length > 0 ? (
+              <div class="project-gallery-carousel" data-gallery-carousel>
+                <div class="project-gallery-carousel-track">
+                  {galleryItems.map((item, index) => (
+                    <figure
+                      class="project-gallery-carousel-slide"
+                      data-gallery-carousel-slide
+                      hidden={index !== 0}
+                      aria-hidden={index === 0 ? "false" : "true"}
+                    >
+                      <Image src={item.image} alt={item.alt} />
+                      {item.caption ? <figcaption class="tag">{item.caption}</figcaption> : null}
+                    </figure>
+                  ))}
+                </div>
+
+                {galleryItems.length > 1 ? (
+                  <div class="project-gallery-carousel-controls">
+                    <button
+                      class="project-gallery-carousel-nav"
+                      type="button"
+                      data-gallery-carousel-prev
+                      aria-label={previousImageLabel}
+                    >
+                      <Icon name="mdi:chevron-left" />
+                    </button>
+
+                    <div class="project-gallery-carousel-dots">
+                      {galleryItems.map((item, index) => (
+                        <button
+                          class="project-gallery-carousel-dot"
+                          type="button"
+                          data-gallery-carousel-dot
+                          data-slide-index={index}
+                          aria-current={index === 0 ? "true" : "false"}
+                          aria-label={`Go to image ${index + 1}${item.caption ? `: ${item.caption}` : ""}`}
+                        />
+                      ))}
+                    </div>
+
+                    <button
+                      class="project-gallery-carousel-nav"
+                      type="button"
+                      data-gallery-carousel-next
+                      aria-label={nextImageLabel}
+                    >
+                      <Icon name="mdi:chevron-right" />
+                    </button>
+                  </div>
+                ) : null}
+              </div>
+            ) : null}
+
+            {galleryHasToggle ? (
+              <button
+                class="project-gallery-toggle"
+                type="button"
+                data-gallery-toggle
+                data-label-more={galleryMoreLabel}
+                data-label-less={galleryLessLabel}
+                aria-expanded="false"
+              >
+                <span data-gallery-toggle-label>{galleryMoreLabel}</span>
+                <span class="project-gallery-toggle-icon" aria-hidden="true">
+                  <Icon name="mdi:plus" />
+                </span>
+              </button>
+            ) : null}
+          </div>
+        ) : null}
+      </div>
+    </div>
+  </div>
+</section>
+
+{relatedProjects && relatedProjects.length > 0 ? (
+  <ProjectsGrid
+    title={relatedLabel}
+    intro=""
+    ctaLabel={relatedLinkLabel}
+    projects={relatedProjects}
+    headingLevel="h2"
+    variant="tiles"
+  />
+) : null}
+
+<script>
+  import { initProjectScroller } from "../scripts/projectScroller";
+
+  initProjectScroller();
+
+  const initProjectGallery = () => {
+    const galleries = Array.from(
+      document.querySelectorAll<HTMLElement>("[data-project-gallery]"),
+    );
+
+    galleries.forEach((gallery) => {
+      const limit = Number(gallery.dataset.galleryLimit ?? "6");
+      const items = Array.from(gallery.querySelectorAll<HTMLElement>("[data-gallery-item]"));
+      const toggle = gallery.querySelector<HTMLButtonElement>("[data-gallery-toggle]");
+
+      if (toggle && items.length > limit) {
+        let expanded = false;
+        const labelMore = toggle.dataset.labelMore ?? "Show more";
+        const labelLess = toggle.dataset.labelLess ?? "Show less";
+        const labelNode = toggle.querySelector<HTMLElement>("[data-gallery-toggle-label]");
+
+        const applyState = () => {
+          items.forEach((item, index) => {
+            item.hidden = !expanded && index >= limit;
+          });
+          if (labelNode) {
+            labelNode.textContent = expanded ? labelLess : labelMore;
+          }
+          toggle.setAttribute("aria-expanded", expanded ? "true" : "false");
+        };
+
+        toggle.addEventListener("click", () => {
+          expanded = !expanded;
+          applyState();
+        });
+
+        applyState();
+      }
+
+      const carousel = gallery.querySelector<HTMLElement>("[data-gallery-carousel]");
+      if (!carousel) return;
+
+      const slides = Array.from(
+        carousel.querySelectorAll<HTMLElement>("[data-gallery-carousel-slide]"),
+      );
+      const prevButton = carousel.querySelector<HTMLButtonElement>("[data-gallery-carousel-prev]");
+      const nextButton = carousel.querySelector<HTMLButtonElement>("[data-gallery-carousel-next]");
+      const dots = Array.from(
+        carousel.querySelectorAll<HTMLButtonElement>("[data-gallery-carousel-dot]"),
+      );
+
+      if (!slides.length) return;
+
+      let activeIndex = 0;
+
+      const applyCarouselState = () => {
+        slides.forEach((slide, index) => {
+          const isActive = index === activeIndex;
+          slide.hidden = !isActive;
+          slide.setAttribute("aria-hidden", isActive ? "false" : "true");
+        });
+
+        dots.forEach((dot, index) => {
+          dot.setAttribute("aria-current", index === activeIndex ? "true" : "false");
+        });
+      };
+
+      const setActiveIndex = (index: number) => {
+        const count = slides.length;
+        activeIndex = (index + count) % count;
+        applyCarouselState();
+      };
+
+      prevButton?.addEventListener("click", () => {
+        setActiveIndex(activeIndex - 1);
+      });
+
+      nextButton?.addEventListener("click", () => {
+        setActiveIndex(activeIndex + 1);
+      });
+
+      dots.forEach((dot, index) => {
+        dot.addEventListener("click", () => {
+          setActiveIndex(index);
+        });
+      });
+
+      let touchStartX = 0;
+
+      carousel.addEventListener(
+        "touchstart",
+        (event) => {
+          touchStartX = event.changedTouches[0]?.clientX ?? 0;
+        },
+        { passive: true },
+      );
+
+      carousel.addEventListener(
+        "touchend",
+        (event) => {
+          const touchEndX = event.changedTouches[0]?.clientX ?? 0;
+          const swipeDistance = touchEndX - touchStartX;
+          if (Math.abs(swipeDistance) < 44) return;
+
+          setActiveIndex(activeIndex + (swipeDistance < 0 ? 1 : -1));
+        },
+        { passive: true },
+      );
+
+      applyCarouselState();
+    });
+  };
+
+  initProjectGallery();
+</script>
+
+<style>
+  .project-scroller {
+    padding: 0;
+    position: relative;
+    background: #fff;
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  .project-scroller-viewport {
+    position: relative;
+    overflow: hidden;
+    height: clamp(380px, 60vw, 720px);
+    padding: 0;
+  }
+
+  .project-scroller-track {
+    display: flex;
+    gap: 2px;
+    height: 100%;
+    align-items: stretch;
+    width: max-content;
+  }
+
+  .project-scroller-slide {
+    width: clamp(440px, 60vw, 1040px);
+    margin: 0;
+    border-radius: 0;
+    overflow: hidden;
+    background: #fff;
+    box-shadow: 0 14px 28px rgba(19, 16, 14, 0.08);
+    border: 1px solid rgba(27, 25, 22, 0.08);
+    flex-shrink: 0;
+  }
+
+  .project-scroller-slide :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .project-scroller-placeholder {
+    display: grid;
+    place-items: center;
+    text-transform: uppercase;
+    letter-spacing: 0.24em;
+    font-size: 0.75rem;
+    color: rgba(27, 25, 22, 0.55);
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.75), rgba(231, 223, 213, 0.35));
+  }
+
+  .project-back-link {
+    gap: 0.5rem;
+  }
+
+  .project-back-link > span[aria-hidden="true"]:not(.project-back-icon) {
+    display: none;
+  }
+
+  .project-back-icon {
+    width: 1rem;
+    height: 1rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s ease;
+  }
+
+  .project-back-icon :global(svg) {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .project-back-link:hover .project-back-icon,
+  .project-back-link:focus-visible .project-back-icon {
+    transform: translateX(-4px);
+  }
+
+  .project-detail-layout {
+    display: grid;
+    gap: clamp(1.8rem, 4vw, 3rem);
+    grid-template-columns: minmax(240px, 320px) minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .project-detail-aside {
+    position: sticky;
+    top: 6.5rem;
+    display: grid;
+    gap: 2.5rem;
+  }
+
+  .project-mobile-info {
+    display: none;
+    gap: 1rem;
+  }
+
+  .project-info-block {
+    padding: 1.25rem 1.25rem 1.35rem;
+    border: 1px solid rgba(27, 25, 22, 0.12);
+    background: #ffffff;
+  }
+
+  .project-info-heading {
+    display: grid;
+    gap: 0.6rem;
+  }
+
+  .project-info-title {
+    font-family: var(--font-h3);
+    font-size: 0.8rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: rgba(27, 25, 22, 0.55);
+    line-height: 1.3;
+  }
+
+  .project-info-list {
+    list-style: none;
+    padding: 0;
+    margin: 0.9rem 0 0;
+    display: grid;
+    gap: 0.8rem;
+  }
+
+  .project-info-row {
+    display: grid;
+    grid-template-columns: 22px 1fr;
+    gap: 0.8rem;
+    align-items: center;
+    color: var(--color-ink);
+    font-size: 0.95rem;
+    letter-spacing: 0.01em;
+  }
+
+  .project-info-icon {
+    width: 22px;
+    height: 22px;
+    color: rgba(27, 25, 22, 0.52);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .project-info-icon :global(svg) {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+	  .project-detail-summary {
+	    position: relative;
+	    font-family: var(--font-display);
+	    font-style: italic;
+	    font-size: clamp(1.05rem, 1.2vw, 1.35rem);
+	    line-height: 1.55;
+	    letter-spacing: 0.01em;
+	    color: var(--color-ink);
+	    max-width: 62ch;
+	    padding: 1.1rem 2.1rem 1.05rem 2.05rem;
+	    border: 1px solid rgba(242, 163, 58, 0.28);
+	    border-left: 4px solid var(--color-warning);
+	    background: linear-gradient(
+	      135deg,
+	      rgba(242, 163, 58, 0.14),
+	      rgba(255, 255, 255, 0.92)
+	    );
+	    box-shadow: 0 16px 30px rgba(19, 16, 14, 0.06);
+	  }
+
+	  .project-detail-summary-quote {
+	    position: absolute;
+	    font-style: normal;
+	    font-size: 2.5rem;
+	    line-height: 1;
+	    color: rgba(242, 163, 58, 0.55);
+	    pointer-events: none;
+	  }
+
+	  .project-detail-summary-quote--start {
+	    left: 0.65rem;
+	    top: 0.35rem;
+	  }
+
+	  .project-detail-summary-quote--end {
+	    right: 0.75rem;
+	    bottom: -0.15rem;
+	  }
+
+	  .project-lead {
+	    display: grid;
+	    gap: 2rem;
+	    grid-template-columns: minmax(320px, 1.1fr) minmax(260px, 0.9fr);
+    align-items: start;
+  }
+
+  .project-lead-media {
+    border-radius: 0;
+    overflow: hidden;
+    min-height: 340px;
+    background: linear-gradient(140deg, rgba(242, 163, 58, 0.18), rgba(0, 0, 0, 0.2));
+  }
+
+  .project-lead-media :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .project-gallery-grid {
+    columns: 3;
+    column-gap: 1rem;
+  }
+
+	  .project-gallery-item {
+	    break-inside: avoid;
+	    border-radius: 0;
+	    overflow: hidden;
+	    background: var(--color-surface);
+	    border: 1px solid rgba(27, 25, 22, 0.08);
+	    box-shadow: var(--shadow-soft);
+	    margin: 0 0 1rem;
+	    display: inline-block;
+	    width: 100%;
+	  }
+
+	  .project-gallery-item[hidden] {
+	    display: none;
+	  }
+
+  .project-gallery-item :global(img) {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    display: block;
+  }
+
+  .project-gallery-item figcaption {
+    padding: 0.85rem 1rem;
+    color: var(--color-warning);
+  }
+
+  .project-gallery-carousel {
+    display: none;
+    padding: 0.75rem;
+    border-radius: 0;
+    border: 1px solid rgba(27, 25, 22, 0.12);
+    background: linear-gradient(160deg, rgba(255, 255, 255, 0.96), rgba(243, 237, 228, 0.86));
+    box-shadow: var(--shadow-soft);
+  }
+
+  .project-gallery-carousel-track {
+    position: relative;
+  }
+
+	  .project-gallery-carousel-slide {
+	    margin: 0;
+	    overflow: hidden;
+	    border-radius: 0;
+	    background: rgba(30, 26, 22, 0.06);
+	  }
+
+	  .project-gallery-carousel-slide[hidden] {
+	    display: none;
+	  }
+
+  .project-gallery-carousel-slide :global(img) {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    display: block;
+  }
+
+  .project-gallery-carousel-slide figcaption {
+    padding: 0.8rem 1rem 0.9rem;
+    color: var(--color-warning);
+  }
+
+  .project-gallery-carousel-controls {
+    margin-top: 0.8rem;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 0.65rem;
+    align-items: center;
+  }
+
+  .project-gallery-carousel-nav {
+    width: 2.4rem;
+    height: 2.4rem;
+    border-radius: 999px;
+    border: 1px solid rgba(27, 25, 22, 0.16);
+    background: rgba(255, 255, 255, 0.92);
+    color: var(--color-ink);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+  }
+
+  .project-gallery-carousel-nav:hover {
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-tight);
+    background: #ffffff;
+  }
+
+  .project-gallery-carousel-nav:focus-visible {
+    outline: 3px solid rgba(242, 163, 58, 0.35);
+    outline-offset: 3px;
+  }
+
+  .project-gallery-carousel-nav :global(svg) {
+    width: 1.35rem;
+    height: 1.35rem;
+    display: block;
+  }
+
+  .project-gallery-carousel-dots {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+  }
+
+  .project-gallery-carousel-dot {
+    width: 0.58rem;
+    height: 0.58rem;
+    border-radius: 999px;
+    border: 0;
+    background: rgba(27, 25, 22, 0.28);
+    cursor: pointer;
+    transition: transform 0.2s ease, background 0.2s ease;
+    padding: 0;
+  }
+
+  .project-gallery-carousel-dot[aria-current="true"] {
+    background: var(--color-warning);
+    transform: scale(1.2);
+  }
+
+  .project-gallery :global(.gallery-item),
+  .project-scroller-slide :global(img),
+  .project-lead-media :global(img),
+  .project-gallery-item :global(img),
+  .project-gallery :global(.gallery-item img),
+  .project-gallery-carousel-slide :global(img) {
+    border-radius: 0;
+  }
+
+  .project-gallery-toggle {
+    width: fit-content;
+    border: 1px solid rgba(27, 25, 22, 0.18);
+    background: rgba(255, 255, 255, 0.92);
+    border-radius: 999px;
+    padding: 0.55rem 0.9rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-ink);
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+  }
+
+  .project-gallery-toggle:hover {
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-tight);
+    background: #ffffff;
+  }
+
+  .project-gallery-toggle:focus-visible {
+    outline: 3px solid rgba(242, 163, 58, 0.35);
+    outline-offset: 4px;
+  }
+
+  .project-gallery-toggle-icon {
+    width: 18px;
+    height: 18px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.25s ease;
+  }
+
+  .project-gallery-toggle-icon :global(svg) {
+    width: 18px;
+    height: 18px;
+    display: block;
+  }
+
+  .project-gallery-toggle[aria-expanded="true"] .project-gallery-toggle-icon {
+    transform: rotate(45deg);
+  }
+
+  @media (max-width: 900px) {
+    .project-detail-layout {
+      grid-template-columns: 1fr;
+    }
+
+    .project-detail-aside {
+      display: none;
+    }
+
+    .project-mobile-info {
+      display: grid;
+    }
+
+    .project-lead {
+      grid-template-columns: 1fr;
+    }
+
+    .project-gallery-grid {
+      columns: 2;
+    }
+
+    .project-scroller-viewport {
+      height: clamp(280px, 68vw, 520px);
+    }
+
+    .project-scroller-slide {
+      width: clamp(300px, 86vw, 760px);
+    }
+  }
+
+  @media (max-width: 760px) {
+    .project-gallery :global(.grid-2) {
+      grid-template-columns: 1fr;
+    }
+
+    .project-gallery-grid,
+    .project-gallery-toggle {
+      display: none;
+    }
+
+    .project-gallery-carousel {
+      display: block;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .project-gallery-grid {
+      columns: 1;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .project-scroller-viewport {
+      overflow-x: auto;
+    }
+  }
+</style>

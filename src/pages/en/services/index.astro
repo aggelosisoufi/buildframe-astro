@@ -1,0 +1,37 @@
+---
+import ServicesIndexPage from "src/components/ServicesIndexPage.astro";
+import {
+  getNavigation,
+  getServices,
+  getSiteSettings,
+  mapServiceSummary,
+} from "src/lib/content";
+
+const locale = (Astro.currentLocale ?? "en") as "en" | "el";
+const settings = await getSiteSettings(locale);
+const navigation = await getNavigation(locale);
+const services = await getServices(locale, { publishedOnly: true });
+const servicesSorted = services
+  .slice()
+  .sort((a, b) => (a.data.order ?? 0) - (b.data.order ?? 0));
+const serviceSummaries = servicesSorted.map((entry) =>
+  mapServiceSummary(entry, locale),
+);
+
+const seo = {
+  title: `${settings.pages.services.title} | ${settings.brand.name}`,
+  description: settings.pages.services.intro,
+  siteName: settings.brand.name,
+  openGraphImage: settings.seo.openGraphImage,
+  robots: settings.seo.robots,
+};
+---
+
+<ServicesIndexPage
+  locale={locale}
+  settings={settings}
+  navigation={navigation}
+  services={servicesSorted}
+  serviceSummaries={serviceSummaries}
+  seo={seo}
+/>

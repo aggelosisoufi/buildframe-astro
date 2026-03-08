@@ -1,0 +1,91 @@
+slug: house-construction
+order: 1
+title: Construction of Houses & Apartment Buildings
+summary: >-
+  End-to-end construction of new homes and apartment buildings — delivered with
+  structural integrity, design precision, and full on-site supervision.
+body: >-
+  Buildframe Construction manages the complete construction lifecycle for
+  residential homes and multi-unit apartment buildings. From the initial
+  architectural study and structural engineering through permit approval, foundation
+  works, structural build, and premium finishes — we keep every phase on schedule,
+  on budget, and built to the highest technical specifications. With over 15 years
+  of experience in the Greek market, we understand what it takes to build homes
+  that are both beautiful and built to last.
+bullets:
+  - Full architectural and structural engineering coordination
+  - Permit management and regulatory compliance
+  - On-site supervision and rigorous quality control
+hero:
+  image: "@assets/images/services/house-construction/hero/image.jpg"
+  alt: New residential construction project under way
+sections:
+  - eyebrow: Planning & Design
+    title: From concept and permits to a construction-ready scope
+    paragraphs:
+      - >-
+        Before a single foundation stone is laid, we establish a clear architectural
+        vision, complete structural requirements, and navigate the full permit process.
+        This upfront investment in planning eliminates surprises and keeps your timeline
+        and budget realistic from day one.
+      - >-
+        Every deliverable is organized by phase, so you always know exactly where your
+        project stands and what decisions are coming next. No ambiguity, no last-minute
+        changes — just clear, confident progress toward your new home.
+    tone: surface
+    images:
+      - image: "@assets/images/services/house-construction/sections/0/images/0/image.jpg"
+        alt: Site preparation and safety setup for new residential build
+      - image: "@assets/images/services/house-construction/sections/0/images/1/image.jpg"
+        alt: Detailed construction work under professional supervision
+    actions:
+      - label: Estimate your budget
+        href: '/en/calculator'
+        variant: outline
+  - eyebrow: Build Execution
+    title: Controlled site execution and predictable delivery
+    paragraphs:
+      - >-
+        During construction we manage all milestones, coordinate subcontractors, and
+        inspect material quality at every critical checkpoint. Nothing advances to the
+        next phase until it meets our technical standards.
+      - >-
+        The result is a structurally sound, earthquake-resilient home — built to Greek
+        construction codes and finished to a standard that reflects both your investment
+        and our reputation.
+    tone: cream
+    images:
+      - image: "@assets/images/services/house-construction/sections/1/images/0/image.jpg"
+        alt: Residential building at structural stage
+      - image: "@assets/images/services/house-construction/sections/1/images/1/image.jpg"
+        alt: On-site team coordination during construction
+    actions:
+      - label: Request a consultation
+        href: '/en/contact'
+        variant: text
+importance:
+  title: Why this service matters
+  intro: >-
+    Strong planning and disciplined site control are the primary factors that prevent
+    delays, rework, and hidden costs in residential construction. Getting these right
+    protects your timeline, your budget, and your peace of mind.
+  points:
+    - Establishes a clear, buildable technical scope before any ground is broken.
+    - Improves schedule reliability across all construction phases.
+    - Protects final quality through structured supervision and material checks.
+    - Reduces costly budget drift caused by late design changes or rework.
+  icon: mdi:check-circle-outline
+gallery:
+  - image: "@assets/images/services/house-construction/gallery/0/image.jpg"
+    alt: Construction team reviewing plans on site
+  - image: "@assets/images/services/house-construction/gallery/1/image.jpg"
+    alt: House construction safety and site preparation
+  - image: "@assets/images/services/house-construction/gallery/2/image.jpg"
+    alt: Detailed construction work in progress
+  - image: "@assets/images/services/house-construction/gallery/3/image.jpg"
+    alt: Structural construction phase of residential build
+  - image: "@assets/images/services/house-construction/gallery/4/image.jpg"
+    alt: On-site coordination during build phase
+status: published
+updatedAt: '2026-03-03'
+pubDate: '2026-03-03'

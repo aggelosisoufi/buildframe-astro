@@ -1,0 +1,85 @@
+title: About Us
+intro: >-
+  A construction company founded on expertise, transparency, and a genuine
+  commitment to quality — building across Greece since 2009.
+body: >-
+  Buildframe Construction was founded in Athens in 2009 with a clear mission:
+  to deliver construction and renovation projects that exceed expectations — on time,
+  on budget, and with lasting quality. Over 15 years we have built and renovated homes,
+  apartment buildings, hotels, and commercial spaces across Attica and the Greek islands.
+  Our approach combines rigorous technical planning with hands-on site supervision,
+  so every project benefits from both sound design and disciplined execution.
+values:
+  - Uncompromising quality in every detail, from foundation to finish
+  - Transparent communication and honest pricing throughout every phase
+  - Reliable timelines backed by structured project management
+heroImage: '@assets/images/about/heroImage.jpg'
+heroImageAlt: Construction planning and architectural blueprints
+heroTitle: Design & Construction Since 2009
+heroParagraphs:
+  - >-
+    Buildframe Construction is an Athens-based construction company specializing
+    in new residential builds, renovations, stone works, and energy upgrades for
+    homeowners, developers, and hotel operators across Greece.
+  - >-
+    We combine architectural precision with on-site construction expertise to deliver
+    projects that look exceptional and perform reliably for decades. Every service
+    we offer is backed by professional supervision and a commitment to transparent delivery.
+  - >-
+    Our philosophy is straightforward: build right, build once. From the first site
+    visit to the final handover.
+swipeImage: '@assets/images/about/ui/servicesPage/swipeImage.jpg'
+swipeImageAlt: Professional construction work in progress
+mottoEyebrow: Our Motto
+mottoTitle: Build right. Build once.
+mottoText: >-
+  We believe the best construction is the kind you never have to redo. That is why
+  we invest in careful planning, quality materials, and expert supervision on every
+  project — so the result stands strong and looks beautiful for years to come.
+statsTitle: At a Glance
+stats:
+  - title: 15+ Years of Experience
+    text: >-
+      Founded in Athens in 2009, we have spent over 15 years mastering residential
+      and commercial construction across Greece.
+    icon: mdi:flag-outline
+  - title: Full-Service Construction
+    text: >-
+      From architectural study and permits through build execution, renovation,
+      and energy upgrades — we manage the complete project lifecycle.
+    icon: mdi:check-circle-outline
+  - title: Quality You Can Count On
+    text: >-
+      Every project is backed by structured site supervision, rigorous material
+      control, and post-delivery support that protects your investment.
+    icon: mdi:target
+founderEyebrow: Founder
+founderTitle: Twenty years on site. Every project, personally.
+founderText: >-
+  Dimitris Archontas leads every project from initial consultation to final delivery.
+  His deep technical background and commitment to hands-on oversight are what define
+  the Buildframe standard — and what keeps our clients coming back project after project.
+founderName: Dimitris Archontas
+founderRole: Founder & CEO
+founderImage: '@assets/images/founder/image.jpg'
+founderImageAlt: Dimitris Archontas, Founder of Buildframe Construction
+actionImage: '@assets/images/about/ui/servicesPage/actionImage.jpg'
+actionImageAlt: On-site construction coordination and supervision
+actionEyebrow: Our Approach
+actionTitle: Clarity, precision, and accountability.
+actionPoints:
+  - title: Hands-on site supervision
+    text: >-
+      Direct oversight of all construction phases — from structural work and MEP
+      installations to final finishes and snagging
+    icon: mdi:shield-check
+  - title: Permit & compliance expertise
+    text: >-
+      Expert navigation of Greek building regulations, permit submissions, and
+      technical requirements at every stage
+    icon: mdi:file-document-outline
+  - title: Transparent, honest pricing
+    text: >-
+      Detailed, itemized estimates with no hidden costs and clear explanations
+      of every budget decision
+    icon: mdi:currency-eur

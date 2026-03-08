@@ -1,0 +1,20 @@
+items:
+  - key: "home"
+    label: "Home"
+    href: "/en"
+  - key: "about"
+    label: "About"
+    href: "/en/about"
+  - key: "services"
+    label: "Services"
+    href: "/en/services"
+    showDropdown: true
+  - key: "projects"
+    label: "Projects"
+    href: "/en/projects"
+  - key: "contact"
+    label: "Contact"
+    href: "/en/contact"
+cta:
+  label: "Cost calculator"
+  href: "/en/calculator"

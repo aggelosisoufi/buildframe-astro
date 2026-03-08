@@ -1,0 +1,68 @@
+heroEyebrow: Trusted Construction Experts Since 2009
+heroTitle: We Build the Spaces You'll Be Proud to Call Home
+heroText: >-
+  From new home construction to complete renovations, Buildframe Construction
+  delivers spaces you'll be proud to call home, with transparent pricing,
+  expert supervision, and timelines you can count on. Based in Athens —
+  building across Greece.
+heroPrimaryCtaLabel: Explore our services
+heroPrimaryCtaHref: /en/services
+heroSecondaryCtaLabel: Get a free estimate
+heroSecondaryCtaHref: /en/calculator
+servicesIntro: >-
+  Six specialized services covering every stage — from architectural study and
+  permits to new builds, renovations, stone works, and energy optimization.
+projectsIntro: >-
+  Completed projects across Athens and the Greek islands, from residential homes
+  and luxury villas to hotel renovations and apartment buildings.
+workTitle: Our Work
+founder:
+  eyebrow: Founder & CEO
+  title: Hands-on leadership on every single project.
+  text: >-
+    Dimitris Archontas leads Buildframe Construction with 20+ years of
+    construction expertise. From the first site visit to the final handover, he
+    ensures every project meets the Buildframe standard of quality and precision.
+  name: Dimitris Archontas
+  role: Founder & CEO
+  image: '@assets/images/founder/image.jpg'
+  imageAlt: Dimitris Archontas, Founder & CEO of Buildframe Construction
+stats:
+  - value: 180+
+    label: Completed Projects
+    description: >-
+      Homes, buildings, and hospitality spaces delivered across Greece with
+      quality and care
+  - value: '15'
+    label: Years of Excellence
+    description: >-
+      Established in 2009 with a commitment to quality, transparency, and
+      lasting results
+  - value: 98%
+    label: Client Satisfaction
+    description: >-
+      Measured consistently through client reviews and structured post-delivery
+      assessments
+  - value: 40+
+    label: Expert Professionals
+    description: >-
+      A dedicated team of engineers, architects, and skilled tradespeople on
+      every project
+aboutScroller:
+  speed: 100
+  gap: 28
+  width: 360
+  images:
+    - '@assets/images/aboutScroller/images/0.jpg'
+    - '@assets/images/aboutScroller/images/1.jpg'
+    - '@assets/images/aboutScroller/images/2.jpg'
+    - '@assets/images/aboutScroller/images/3.jpg'
+    - '@assets/images/aboutScroller/images/4.jpg'
+    - '@assets/images/aboutScroller/images/5.jpg'
+  imageAlts:
+    - Construction crew at work on a residential project
+    - Modern building under construction in Athens
+    - Beautiful completed house exterior
+    - Stone villa with Mediterranean character
+    - Contemporary interior renovation
+    - Professional construction site overview

@@ -1,0 +1,384 @@
+---
+import Layout from "src/layouts/Layout.astro";
+import Metadata from "src/components/Metadata.astro";
+import Header from "src/components/Header.astro";
+import Footer from "src/components/Footer.astro";
+import LeadForm from "src/components/LeadForm.astro";
+import PageHero from "src/components/PageHero.astro";
+import { Icon } from "astro-icon/components";
+import { Image } from "astro:assets";
+
+import {
+  getNavigation,
+  getServices,
+  getSiteSettings,
+  mapServiceSummary,
+} from "src/lib/content";
+
+const locale = (Astro.currentLocale ?? "el") as "en" | "el";
+const settings = await getSiteSettings(locale);
+const navigation = await getNavigation(locale);
+const services = await getServices(locale, { publishedOnly: true });
+const homeLabel = settings.ui.homeLabel;
+const contactHeroImage = settings.pages.contact.heroMedia?.image;
+const contactHeroAlt =
+  settings.pages.contact.heroMedia?.alt ?? "Εικόνα hero σελίδας επικοινωνίας";
+const contactPanelImage =
+  settings.pages.contact.panelImage?.image ?? settings.pages.contact.heroMedia?.image;
+const contactPanelAlt =
+  settings.pages.contact.panelImage?.alt ?? "Εικόνα panel επικοινωνίας";
+
+const servicesSorted = services
+  .slice()
+  .sort((a, b) => (a.data.order ?? 0) - (b.data.order ?? 0));
+const serviceSummaries = servicesSorted.map((entry) =>
+  mapServiceSummary(entry, locale),
+);
+
+const footerNav = settings.footer.navigation;
+const socialLinks = [
+  { name: "mdi:facebook", href: settings.ui.social.facebookHref, label: settings.ui.social.facebookLabel },
+  { name: "mdi:instagram", href: settings.ui.social.instagramHref, label: settings.ui.social.instagramLabel },
+  { name: "mdi:linkedin", href: settings.ui.social.linkedinHref, label: settings.ui.social.linkedinLabel },
+  { name: "mdi:youtube", href: settings.ui.social.youtubeHref, label: settings.ui.social.youtubeLabel },
+];
+
+const footerBadges = settings.footer.badges;
+
+const footerTitles = settings.footer.titles;
+
+const seo = {
+  title: `${settings.pages.contact.title} | ${settings.brand.name}`,
+  description: settings.pages.contact.intro,
+  siteName: settings.brand.name,
+  openGraphImage: settings.seo.openGraphImage,
+  robots: settings.seo.robots,
+};
+---
+
+<Layout>
+  <head slot="head">
+    <Metadata seo={seo} />
+  </head>
+
+  <Header
+    brandName={settings.brand.name}
+    brandTagline={settings.brand.tagline}
+    brandLogo={settings.brand.logo}
+    brandLogoAlt={settings.brand.logoAlt}
+    homeHref={`/${locale}`}
+    navItems={navigation.items}
+    services={serviceSummaries}
+    cta={navigation.cta}
+    menuLabel={settings.ui.menuLabel}
+    closeLabel={settings.ui.closeLabel}
+    variant="overlay"
+    backgroundColor="var(--color-surface)"
+  />
+
+  <main class="contact-page">
+    <PageHero
+      title={settings.pages.contact.title}
+      image={contactHeroImage}
+      imageAlt={contactHeroAlt}
+      breadcrumbs={[
+        { label: homeLabel, href: `/${locale}` },
+        { label: settings.pages.contact.title },
+      ]}
+      showIntroCard={true}
+      introText={settings.pages.contact.intro}
+    />
+
+    <section class="contact-grid-section">
+      <div class="contact-grid" data-reveal>
+        <div class="contact-panel contact-image">
+          {contactPanelImage ? (
+            <Image
+              src={contactPanelImage}
+              alt={contactPanelAlt}
+              loading="lazy"
+              decoding="async"
+              quality={80}
+              widths={[480, 768, 1200]}
+              sizes="(max-width: 900px) 100vw, 50vw"
+            />
+          ) : (
+            <div class="contact-image-fallback" aria-hidden="true"></div>
+          )}
+          <div class="contact-image-overlay">
+            <div class="contact-social">
+              {socialLinks.map((link) => {
+                const { href, label, ...iconProps } = link;
+                return (
+                  <a href={href} aria-label={label} class="contact-social-link">
+                    <Icon {...iconProps} />
+                  </a>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-panel contact-copy">
+          <span class="contact-eyebrow">{settings.brand.tagline}</span>
+          <h2>{settings.ui.contactCtaLabel}</h2>
+          <div class="contact-details">
+            <a href={`tel:${settings.brand.phone.replace(/\s+/g, "")}`}>
+              {settings.brand.phone}
+            </a>
+            <a href={`mailto:${settings.brand.email}`}>{settings.brand.email}</a>
+          </div>
+        </div>
+
+        <div class="contact-panel contact-form">
+          <LeadForm
+            title={settings.pages.contact.formTitle}
+            headingLevel="h2"
+            nameLabel={settings.ui.form.nameLabel}
+            emailLabel={settings.ui.form.emailLabel}
+            phoneLabel={settings.ui.form.phoneLabel}
+            messageLabel={settings.ui.form.messageLabel}
+            submitLabel={settings.ui.form.submitLabel}
+            action="/api/contact"
+          />
+        </div>
+
+        <div class="contact-panel contact-map" aria-label="Map">
+          <iframe
+            title={`${settings.brand.name} map`}
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            src="https://maps.google.com/maps?q=Athens+Greece&t=m&z=13&output=embed&iwloc=near"
+          ></iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer
+    brandName={settings.brand.name}
+    tagline={settings.footer.tagline}
+    brandLogo={settings.brand.logo}
+    brandLogoAlt={settings.brand.logoAlt}
+    note={settings.footer.note}
+    navigation={footerNav}
+    quickLinksTitle={footerTitles.quickLinks}
+    servicesTitle={footerTitles.services}
+    certificationsTitle={footerTitles.certifications}
+    creditPrefix={settings.footer.creditPrefix}
+    creditLabel={settings.footer.creditLabel}
+    creditHref={settings.footer.creditHref}
+    socialLinks={socialLinks}
+    badges={footerBadges}
+    services={serviceSummaries}
+    phone={settings.brand.phone}
+    email={settings.brand.email}
+  />
+</Layout>
+
+<style>
+  .contact-page {
+    background: #ffffff;
+  }
+
+  .contact-grid-section {
+    background: #0b0b0b;
+    color: #f7f2eb;
+    padding: clamp(2rem, 4vw, 3rem) 0 clamp(2.5rem, 6vw, 4.5rem);
+  }
+
+  .contact-grid {
+    width: min(1200px, 100% - 2rem);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(2, minmax(280px, auto));
+    gap: 1.5rem;
+  }
+
+  .contact-panel {
+    border-radius: 22px;
+    background: #141414;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+    display: grid;
+    gap: 1rem;
+    min-height: 280px;
+  }
+
+  .contact-image {
+    padding: 0;
+  }
+
+  .contact-image img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .contact-image-fallback {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 20% 18%, rgba(255, 255, 255, 0.16), transparent 44%),
+      linear-gradient(130deg, #2f3f4f, #1e2730);
+  }
+
+  .contact-image::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      rgba(0, 0, 0, 0.1) 0%,
+      rgba(0, 0, 0, 0.6) 100%
+    );
+  }
+
+  .contact-image-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-start;
+    padding: 1.75rem;
+    z-index: 1;
+  }
+
+  .contact-social {
+    display: flex;
+    gap: 0.6rem;
+  }
+
+  .contact-social-link {
+    width: 38px;
+    height: 38px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--color-warning);
+    color: #1b1916;
+    border-radius: 10px;
+    transition: transform 0.2s ease, background 0.2s ease;
+  }
+
+  .contact-social-link:hover {
+    transform: translateY(-2px);
+    background: #ffbf63;
+  }
+
+  .contact-social-link :global(svg) {
+    width: 18px;
+    height: 18px;
+  }
+
+  .contact-copy {
+    align-content: start;
+  }
+
+  .contact-eyebrow {
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--color-warning);
+  }
+
+  .contact-copy h2 {
+    margin: 0;
+    font-size: clamp(1.9rem, 3.2vw, 3rem);
+    color: #fefbf6;
+  }
+
+  .contact-copy p {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.72);
+  }
+
+  .contact-details {
+    display: grid;
+    gap: 0.35rem;
+    font-weight: 600;
+    color: #fefbf6;
+  }
+
+  .contact-form :global(.card) {
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    padding: 0;
+  }
+
+  .contact-form :global(.lead-form-title) {
+    margin: 0 0 0.5rem;
+    color: #fefbf6;
+  }
+
+  .contact-grid-section :global(input),
+  .contact-grid-section :global(textarea) {
+    background: #2a2a2a;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: #fefbf6;
+  }
+
+  .contact-grid-section :global(input:focus),
+  .contact-grid-section :global(textarea:focus) {
+    outline: 2px solid rgba(242, 163, 58, 0.35);
+    border-color: rgba(242, 163, 58, 0.7);
+  }
+
+  .contact-form :global(.btn) {
+    background: var(--color-warning);
+    color: #1b1916;
+    border-color: transparent;
+  }
+
+  .contact-map {
+    padding: 0;
+  }
+
+  .contact-map iframe {
+    width: 100%;
+    height: 100%;
+    min-height: 280px;
+    border: 0;
+    filter: grayscale(100%) contrast(1.1);
+  }
+
+  @media (max-width: 720px) {
+    .contact-grid {
+      width: min(1200px, 100% - 1.25rem);
+      gap: 1rem;
+      grid-template-columns: 1fr;
+      grid-template-rows: none;
+    }
+
+    .contact-panel {
+      padding: 1.5rem;
+    }
+
+    .contact-image-overlay {
+      padding: 1rem;
+    }
+
+    .contact-copy {
+      order: 1;
+    }
+
+    .contact-image {
+      order: 2;
+    }
+
+    .contact-map {
+      order: 3;
+    }
+
+    .contact-form {
+      order: 4;
+    }
+  }
+
+</style>

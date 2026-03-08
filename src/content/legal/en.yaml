@@ -1,0 +1,45 @@
+privacy:
+  title: Privacy Policy
+  updated: February 28, 2026
+  intro: This policy describes how Buildframe Construction handles personal data submitted through this demo website.
+  sections:
+    - title: Data we collect
+      paragraphs:
+        - When forms are submitted, we process the contact details and message content entered by the visitor.
+        - Technical metadata such as IP address and browser information may be logged for security monitoring.
+      list:
+        - Name
+        - Email
+        - Phone
+        - Message
+    - title: How we use data
+      paragraphs:
+        - Data is used to respond to inquiries and validate form functionality in this demo environment.
+        - Aggregated logs may be reviewed to improve reliability and prevent abuse.
+      list:
+        - User support
+        - Workflow testing
+        - Operational security
+    - title: Legal basis
+      paragraphs:
+        - Processing relies on user consent and legitimate interest in maintaining safe operation of the website.
+      list:
+        - Consent
+        - Legitimate interest
+    - title: Retention
+      paragraphs:
+        - Demo submissions are retained only for the period needed to validate communication flows and system health.
+      list:
+        - Temporary request handling
+        - Security and audit checks
+    - title: Your rights
+      paragraphs:
+        - You may request access, correction, deletion, or restriction of your personal data at any time.
+      list:
+        - Access
+        - Correction
+        - Deletion
+        - Restriction
+    - title: Contact
+      paragraphs:
+        - For privacy questions, email info@demo.gr.

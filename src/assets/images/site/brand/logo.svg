@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 60" role="img" aria-labelledby="logoTitle">
+  <title id="logoTitle">Buildframe Construction logo</title>
+  <!-- Pediment -->
+  <polyline points="2,28 28,5 54,28" fill="none" stroke="#1b1916" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <!-- Entablature -->
+  <line x1="1" y1="28" x2="55" y2="28" stroke="#1b1916" stroke-width="3" stroke-linecap="round"/>
+  <!-- Columns -->
+  <line x1="10" y1="28" x2="10" y2="54" stroke="#1b1916" stroke-width="3" stroke-linecap="round"/>
+  <line x1="28" y1="28" x2="28" y2="54" stroke="#1b1916" stroke-width="3" stroke-linecap="round"/>
+  <line x1="46" y1="28" x2="46" y2="54" stroke="#1b1916" stroke-width="3" stroke-linecap="round"/>
+  <!-- Stylobate -->
+  <line x1="1" y1="54" x2="55" y2="54" stroke="#1b1916" stroke-width="3" stroke-linecap="round"/>
+  <!-- Wordmark -->
+  <text x="72" y="31" fill="#1b1916" font-family="'Manrope','Noto Sans',sans-serif" font-size="24" font-weight="700" letter-spacing="1.5">BUILDFRAME</text>
+  <text x="73" y="51" fill="#5a5550" font-family="'Manrope','Noto Sans',sans-serif" font-size="11" font-weight="600" letter-spacing="3.5">CONSTRUCTION</text>
+</svg>

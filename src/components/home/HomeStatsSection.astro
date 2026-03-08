@@ -1,0 +1,141 @@
+---
+interface StatItem {
+  value: string;
+  label: string;
+  description: string;
+}
+
+interface Props {
+  id?: string;
+  stats: StatItem[];
+}
+
+const { id = "stats", stats } = Astro.props as Props;
+---
+
+<section id={id} class="section home-stats">
+  <div class="container">
+    <div class="home-stats-grid">
+      {stats.map((stat) => {
+        const numericValue = Number.parseInt(stat.value.replace(/\D/g, ""), 10) || 0;
+        const suffix = stat.value.replace(/[0-9]/g, "");
+
+        return (
+          <article class="home-stat-item">
+            <p class="home-stat-value" data-target={numericValue} data-suffix={suffix}>
+              0
+            </p>
+            <h3 class="home-stat-label">{stat.label}</h3>
+            <p class="home-stat-desc">{stat.description}</p>
+          </article>
+        );
+      })}
+    </div>
+  </div>
+
+  <script>
+    const statsSection = document.getElementById("stats");
+    const statElements = Array.from(
+      document.querySelectorAll(".home-stat-value"),
+    );
+
+    function animateCount(el: HTMLElement, target: number, suffix: string) {
+      let current = 0;
+      const duration = 2000; // ms
+      const stepTime = Math.max(Math.floor(duration / Math.max(target, 1)), 20);
+      const increment = Math.ceil(target / (duration / stepTime));
+
+      const timer = window.setInterval(() => {
+        current += increment;
+        if (current >= target) {
+          el.textContent = target.toString() + suffix;
+          window.clearInterval(timer);
+        } else {
+          el.textContent = current.toString() + suffix;
+        }
+      }, stepTime);
+    }
+
+    function runStats() {
+      statElements.forEach((el) => {
+        if (!(el instanceof HTMLElement)) return;
+        if (el.dataset.counted === "true") return;
+
+        const targetAttr = el.getAttribute("data-target");
+        const suffixAttr = el.getAttribute("data-suffix");
+        const target = targetAttr ? parseInt(targetAttr, 10) : 0;
+        const suffix = suffixAttr ?? "";
+
+        animateCount(el, target, suffix);
+        el.dataset.counted = "true";
+      });
+    }
+
+    if (!statsSection || !statElements.length) {
+      runStats();
+    } else {
+      const observer = new IntersectionObserver(
+        (entries, obs) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            runStats();
+            obs.unobserve(entry.target);
+          });
+        },
+        { threshold: 0.5 },
+      );
+
+      observer.observe(statsSection);
+    }
+  </script>
+</section>
+
+<style>
+  .home-stats {
+    background: #ffffff;
+  }
+
+  .home-stats-grid {
+    display: grid;
+    gap: clamp(2.5rem, 5vw, 5rem);
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  }
+
+  .home-stat-item {
+    display: grid;
+    gap: 0.6rem;
+  }
+
+  .home-stat-value {
+    margin: 0;
+    font-family: var(--font-sans);
+    font-size: clamp(3.2rem, 6vw, 4.5rem);
+    line-height: 1;
+    font-weight: 300;
+    letter-spacing: -0.03em;
+    color: #000000;
+  }
+
+  .home-stat-label {
+    margin: 0;
+    font-family: var(--font-sans);
+    font-size: 1.25rem;
+    line-height: 1.25;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: rgba(27, 25, 22, 0.92);
+  }
+
+  .home-stat-desc {
+    color: var(--color-muted);
+    font-size: 0.9rem;
+    line-height: 1.6;
+    max-width: 32ch;
+  }
+
+  @media (max-width: 720px) {
+    .home-stat-label {
+      font-size: 1.1rem;
+    }
+  }
+</style>

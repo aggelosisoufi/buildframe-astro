@@ -1,0 +1,17 @@
+{
+  "name": "Buildframe Construction",
+  "short_name": "Buildframe",
+  "description": "Buildframe Construction website for residential construction, renovations, and project delivery in Greece.",
+  "start_url": "/el",
+  "scope": "/",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ],
+  "theme_color": "#f2ede7",
+  "background_color": "#f2ede7",
+  "display": "standalone"
+}

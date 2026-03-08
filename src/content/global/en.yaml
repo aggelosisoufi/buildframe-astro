@@ -1,0 +1,203 @@
+brand:
+  name: Buildframe Construction
+  tagline: Building with precision. Delivering with pride.
+  phone: +30 210 456 7890
+  email: info@demo.gr
+  logo: '@assets/images/site/brand/logo.svg'
+  logoAlt: Buildframe Construction logo
+  areasServed:
+    - Athens
+    - South Attica
+    - Cyclades
+seo:
+  title: Buildframe | Construction & Renovation in Athens
+  description: >-
+    Construction, renovations, and energy upgrades in Athens with technical
+    planning, site supervision, and reliable project delivery.
+  openGraphImage: '@assets/images/site/seo/openGraphImage.jpg'
+  robots:
+    index: true
+    follow: true
+ui:
+  menuLabel: Menu
+  closeLabel: Close
+  backLabel: Back
+  homeLabel: Home
+  servicesLabel: Services
+  projectsLabel: Projects
+  aboutLabel: About
+  contactLabel: Contact
+  privacyLabel: Privacy Policy
+  calculatorLabel: Cost Calculator
+  viewServiceLabel: View service
+  viewProjectLabel: View project
+  requestQuoteLabel: Request a quote
+  calculatorCtaLabel: Get a free estimate
+  contactCtaLabel: Contact us
+  highlightsLabel: Highlights
+  galleryLabel: Gallery
+  atAGlanceLabel: At a glance
+  beforeLabel: Before
+  afterLabel: After
+  form:
+    nameLabel: Full name
+    emailLabel: Email
+    phoneLabel: Phone
+    messageLabel: Project details
+    submitLabel: Send request
+  social:
+    facebookLabel: Facebook
+    facebookHref: https://example.com/social/facebook
+    instagramLabel: Instagram
+    instagramHref: https://example.com/social/instagram
+    linkedinLabel: LinkedIn
+    linkedinHref: https://example.com/social/linkedin
+    youtubeLabel: YouTube
+    youtubeHref: https://example.com/social/youtube
+  mapEmbedUrl: >-
+    https://maps.google.com/maps?q=Athens+Greece&t=m&z=13&output=embed&iwloc=near
+  projectInfoLabel: Project Information
+  relatedProjectsLabel: Related projects
+  showMoreLabel: Show more
+  showLessLabel: Show less
+  galleryControls:
+    close: Close gallery
+    previous: Previous image
+    next: Next image
+    open: Open image
+  serviceImportanceFallback:
+    title: Why this service matters
+    intro: >-
+      Delivered correctly, this service protects your investment, ensures legal
+      compliance, and produces results that stand the test of time.
+  servicesPage:
+    heroImage: '@assets/images/site/ui/servicesPage/heroImage.jpg'
+    heroImageAlt: Construction planning and on-site execution overview
+    featuresTagline: Overview
+    featuresTitle: Explore our core service lines
+    featuresSubtitle: >-
+      Every project follows the same disciplined framework: sound technical study,
+      clear scope definition, and reliable on-site supervision.
+    mainFeaturesTagline: How We Work
+    mainFeaturesTitle: Structured delivery at every stage
+    mainFeaturesFallback: >-
+      We combine rigorous technical planning with hands-on site coordination to
+      deliver projects on time, on budget, and to specification.
+    mainBlockImage: '@assets/images/about/ui/servicesPage/mainBlockImage.jpg'
+    mainBlockImageAlt: Technical planning and project coordination
+    benefitsTagline: Benefits
+    benefitsTitle: What you gain when working with us
+    benefitsFallback: >-
+      Predictable outcomes, transparent pricing, and quality results you can
+      count on — from first consultation to final handover.
+    benefitsBlockImage: '@assets/images/about/ui/servicesPage/benefitsBlockImage.jpg'
+    benefitsBlockImageAlt: Construction work in progress under professional supervision
+    benefits:
+      - title: Clear timeline
+        description: Phase-based execution with defined milestones and consistent progress updates.
+        icon: mdi:clock-outline
+      - title: Cost control
+        description: >-
+          Transparent, itemized estimates and careful technical decisions that
+          protect your budget throughout the project.
+        icon: mdi:currency-eur
+      - title: Build quality
+        description: Direct supervision of materials, workmanship, and compliance at every phase.
+        icon: mdi:shield-check-outline
+      - title: Single point of contact
+        description: One accountable team coordinating everything from study and permits to delivery.
+        icon: mdi:account-supervisor-circle-outline
+  calculator:
+    stepLabel: Step
+    next: Next
+    back: Back
+    submit: Request estimate
+    startOver: Start over
+    required: Required
+    optional: Optional
+    resultTitle: Estimated budget range
+    resultHint: >-
+      Indicative estimate based on your inputs. Final pricing is confirmed after
+      an on-site visit and detailed technical study.
+    formTitle: Your contact details
+    name: Full name
+    email: Email
+    phone: Phone
+    notes: Notes
+    notesPlaceholder: Any details that matter (timeline, materials, special requirements).
+    sending: Sending...
+    sentTitle: Request sent
+    sentBody: We will get back to you within one business day with the next steps.
+    errorTitle: Something went wrong
+    errorBody: Please try again or contact us directly.
+    steps:
+      propertyType:
+        title: Property type
+        description: Choose the space you want to renovate.
+        options:
+          apartment: Apartment
+          house: House
+          office: Office / Shop
+          hotel: Hotel
+      location:
+        title: Location
+        description: Transport and logistics can affect the final cost.
+        options:
+          attica: Attica
+          cyclades: Cyclades
+          peloponnese: Peloponnese
+          other: Other
+      area:
+        title: Size
+        description: Set the renovated area in square meters.
+        label: Area
+        unit: m2
+      scope:
+        title: Renovation scope
+        description: Pick the level of interventions.
+        options:
+          light: Light refresh
+          standard: Standard renovation
+          full: Full renovation
+      bedrooms:
+        title: Bedrooms
+        description: Select the number of bedrooms (approx.).
+        label: Bedrooms
+      bathrooms:
+        title: Bathrooms
+        description: Select the number of bathrooms (approx.).
+        label: Bathrooms
+      kitchen:
+        title: Kitchen
+        description: How much kitchen work is included?
+        options:
+          none: No work
+          refresh: Refresh
+          replace: Replace
+      flooring:
+        title: Flooring
+        description: Floor replacement affects time and materials.
+        options:
+          keep: Keep
+          partial: Partial replacement
+          full: Full replacement
+      mep:
+        title: Electrical & plumbing
+        description: How extensive are the MEP upgrades?
+        options:
+          minor: Minor
+          partial: Partial upgrade
+          full: Full replacement
+      energy:
+        title: Energy upgrades
+        description: Optional upgrades like insulation or new windows.
+        options:
+          none: 'No'
+          some: Some
+          full: Full package
+      contact:
+        title: Result & contact
+        description: Review the estimate and send your request.
+  seoDefaults:
+    primaryKeyword: construction company Greece
+    locale: en_US

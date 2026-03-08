@@ -1,0 +1,45 @@
+---
+interface Props {
+  title: string;
+  headingLevel?: "h2" | "h3";
+  nameLabel: string;
+  emailLabel: string;
+  phoneLabel: string;
+  messageLabel: string;
+  submitLabel: string;
+  action: string;
+}
+
+const {
+  title,
+  headingLevel = "h2",
+  nameLabel,
+  emailLabel,
+  phoneLabel,
+  messageLabel,
+  submitLabel,
+  action,
+} = Astro.props;
+const HeadingTag = headingLevel;
+---
+
+<form class="card stack" method="post" action={action}>
+  <HeadingTag class="lead-form-title">{title}</HeadingTag>
+  <label class="form-field">
+    <span class="tag">{nameLabel}</span>
+    <input type="text" name="name" required />
+  </label>
+  <label class="form-field">
+    <span class="tag">{emailLabel}</span>
+    <input type="email" name="email" required />
+  </label>
+  <label class="form-field">
+    <span class="tag">{phoneLabel}</span>
+    <input type="tel" name="phone" />
+  </label>
+  <label class="form-field">
+    <span class="tag">{messageLabel}</span>
+    <textarea name="message" required></textarea>
+  </label>
+  <button class="btn" type="submit">{submitLabel}</button>
+</form>

@@ -1,0 +1,538 @@
+---
+import Layout from "src/layouts/Layout.astro";
+import Metadata from "src/components/Metadata.astro";
+import Header from "src/components/Header.astro";
+import Footer from "src/components/Footer.astro";
+import PageHero from "src/components/PageHero.astro";
+import { Icon } from "astro-icon/components";
+import { Image } from "astro:assets";
+import type {
+  GlobalData,
+  Locale,
+  NavigationData,
+  ServiceData,
+  ServiceEntry,
+  SeoData,
+} from "src/types/content";
+
+interface Props {
+  locale: Locale;
+  settings: any;
+  navigation: NavigationData;
+  services: ServiceEntry[];
+  serviceSummaries: ServiceData[];
+  seo: SeoData;
+}
+
+const { locale, settings, navigation, services, serviceSummaries, seo } = Astro.props as Props;
+const homeLabel = settings.ui.homeLabel;
+
+const servicesSorted = services
+  .slice()
+  .sort((a, b) => (a.data.order ?? 0) - (b.data.order ?? 0));
+
+const serviceCards = servicesSorted.map((service) => {
+  const title = service.data.title;
+
+  return {
+    slug: service.data.slug,
+    title,
+    summary: service.data.summary,
+    body: service.data.body,
+    bullets: service.data.bullets,
+    href: `/${locale}/services/${service.data.slug}`,
+    image: service.data.hero?.image,
+    imageAlt: service.data.hero?.alt ?? title,
+  };
+});
+
+const serviceIconsBySlug: Record<string, string> = {
+  "house-construction": "mdi:home-city-outline",
+  "stone-works": "mdi:wall",
+  renovations: "mdi:hammer-screwdriver",
+  "energy-upgrade": "mdi:lightning-bolt-outline",
+  "permits-study-supervision": "mdi:file-document-check-outline",
+  "renovation-cost-estimation": "mdi:calculator-variant-outline",
+};
+
+const fallbackIcons = [
+  "mdi:compass-outline",
+  "mdi:layers-outline",
+  "mdi:shield-check-outline",
+  "mdi:toolbox-outline",
+];
+
+const serviceCardsWithIcons = serviceCards.map((service, index) => ({
+  ...service,
+  icon:
+    serviceIconsBySlug[service.slug] ??
+    fallbackIcons[index % fallbackIcons.length] ??
+    "mdi:check-circle-outline",
+}));
+
+const uniqueBullets = Array.from(
+  new Set(
+    serviceCards
+      .flatMap((service) => service.bullets)
+      .map((bullet) => bullet.trim())
+      .filter(Boolean),
+  ),
+);
+
+const fallbackMainFeatures = serviceCards
+  .map((service) => service.summary.trim())
+  .filter(Boolean);
+
+const mainFeatureList = [...uniqueBullets, ...fallbackMainFeatures].slice(0, 4);
+
+const topService = serviceCards[0];
+const secondService = serviceCards[1] ?? topService;
+const copy: GlobalData["ui"]["servicesPage"] = settings.ui.servicesPage;
+
+const footerNav = settings.footer.navigation;
+const socialLinks = [
+  { name: "mdi:facebook", href: settings.ui.social.facebookHref, label: settings.ui.social.facebookLabel },
+  { name: "mdi:instagram", href: settings.ui.social.instagramHref, label: settings.ui.social.instagramLabel },
+  { name: "mdi:linkedin", href: settings.ui.social.linkedinHref, label: settings.ui.social.linkedinLabel },
+  { name: "mdi:youtube", href: settings.ui.social.youtubeHref, label: settings.ui.social.youtubeLabel },
+];
+
+const footerBadges = settings.footer.badges;
+const footerTitles = settings.footer.titles;
+---
+
+<Layout>
+  <head slot="head">
+    <Metadata seo={seo} />
+  </head>
+
+  <Header
+    brandName={settings.brand.name}
+    brandTagline={settings.brand.tagline}
+    brandLogo={settings.brand.logo}
+    brandLogoAlt={settings.brand.logoAlt}
+    homeHref={`/${locale}`}
+    navItems={navigation.items}
+    services={serviceSummaries}
+    cta={navigation.cta}
+    menuLabel={settings.ui.menuLabel}
+    closeLabel={settings.ui.closeLabel}
+    variant="overlay"
+    backgroundColor="var(--color-surface)"
+  />
+
+  <main class="services-page">
+    <PageHero
+      title={settings.pages.services.title}
+      image={copy.heroImage}
+      breadcrumbs={[
+        { label: homeLabel, href: `/${locale}` },
+        { label: settings.pages.services.title },
+      ]}
+      showIntroCard={true}
+      introText={settings.pages.services.intro}
+    />
+
+    <section class="section services-overview" data-reveal data-services-overview>
+      <div class="container stack">
+        <div class="stack-tight services-section-head">
+          <span class="eyebrow">{copy.featuresTagline}</span>
+          <h2>{copy.featuresTitle}</h2>
+          <p>{copy.featuresSubtitle}</p>
+        </div>
+
+        <div class="services-overview-grid">
+          {serviceCardsWithIcons.map((service) => (
+            <article class="services-overview-card" data-services-overview-card>
+              <span class="services-overview-icon" aria-hidden="true">
+                <Icon name={service.icon} />
+              </span>
+              <h3>{service.title}</h3>
+              <p>{service.summary}</p>
+              <a
+                class="services-overview-link"
+                href={service.href}
+                aria-label={`${settings.pages.services.ctaLabel}: ${service.title}`}
+              >
+                <span class="services-overview-link-text">{settings.pages.services.ctaLabel}</span>
+                <span class="services-overview-link-icon" aria-hidden="true">
+                  <Icon name="mdi:arrow-top-right" />
+                </span>
+              </a>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section services-content" data-reveal>
+      <div class="container services-content-grid">
+        <div class="services-content-media">
+          <Image
+            src={copy.mainBlockImage}
+            alt={copy.mainBlockImageAlt}
+            loading="lazy"
+            decoding="async"
+            quality={82}
+            widths={[640, 1024, 1600]}
+            sizes="(max-width: 980px) 100vw, 46vw"
+          />
+        </div>
+        <div class="services-content-copy stack">
+          <div class="stack-tight">
+            <span class="eyebrow">{copy.mainFeaturesTagline}</span>
+            <h2>{copy.mainFeaturesTitle}</h2>
+            <p>{topService?.body ?? copy.mainFeaturesFallback}</p>
+          </div>
+
+          <div class="services-check-list">
+            {mainFeatureList.map((item) => (
+              <div class="services-check-item">
+                <Icon name="mdi:check-circle-outline" aria-hidden="true" />
+                <p>{item}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tone services-content services-content--reverse" data-reveal>
+      <div class="container services-content-grid">
+        <div class="services-content-media">
+          <Image
+            src={copy.benefitsBlockImage}
+            alt={copy.benefitsBlockImageAlt}
+            loading="lazy"
+            decoding="async"
+            quality={82}
+            widths={[640, 1024, 1600]}
+            sizes="(max-width: 980px) 100vw, 46vw"
+          />
+        </div>
+        <div class="services-content-copy stack">
+          <div class="stack-tight">
+            <span class="eyebrow">{copy.benefitsTagline}</span>
+            <h2>{copy.benefitsTitle}</h2>
+            <p>{secondService?.body ?? copy.benefitsFallback}</p>
+          </div>
+
+          <div class="services-benefits-grid">
+            {copy.benefits.map((item) => (
+              <article class="services-benefit-card">
+                <span class="services-benefit-icon" aria-hidden="true">
+                  <Icon name={item.icon} />
+                </span>
+                <h3>{item.title}</h3>
+                <p>{item.description}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container services-cta card stack" data-reveal>
+        <h3>{settings.ui.calculatorLabel}</h3>
+        <p>{settings.pages.calculator.intro}</p>
+        <div class="services-actions">
+          <a class="btn" href={navigation.cta.href}>{settings.ui.calculatorCtaLabel}</a>
+          <a class="btn btn-outline" href={`/${locale}/contact`}>
+            {settings.ui.contactCtaLabel}
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer
+    brandName={settings.brand.name}
+    tagline={settings.footer.tagline}
+    brandLogo={settings.brand.logo}
+    brandLogoAlt={settings.brand.logoAlt}
+    note={settings.footer.note}
+    navigation={footerNav}
+    quickLinksTitle={footerTitles.quickLinks}
+    servicesTitle={footerTitles.services}
+    certificationsTitle={footerTitles.certifications}
+    creditPrefix={settings.footer.creditPrefix}
+    creditLabel={settings.footer.creditLabel}
+    creditHref={settings.footer.creditHref}
+    socialLinks={socialLinks}
+    badges={footerBadges}
+    services={serviceSummaries}
+    phone={settings.brand.phone}
+    email={settings.brand.email}
+  />
+</Layout>
+
+<script>
+  import { initServicesOverviewMotion } from "../scripts/servicesOverviewMotion";
+
+  initServicesOverviewMotion();
+</script>
+
+<style is:global>
+  body {
+    background: #ffffff;
+  }
+</style>
+
+<style>
+  .services-page {
+    background: #ffffff;
+  }
+
+  .services-actions {
+    display: flex;
+    gap: 0.8rem;
+    flex-wrap: wrap;
+    padding-top: 0.45rem;
+  }
+
+  .services-overview {
+    margin-top: 0;
+    padding-top: clamp(1.5rem, 3vw, 2.5rem);
+    position: relative;
+    z-index: 2;
+  }
+
+  .services-section-head {
+    max-width: min(760px, 100%);
+  }
+
+  .services-overview-grid {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  }
+
+  .services-overview-card {
+    display: grid;
+    gap: 0.9rem;
+    padding: 1.5rem;
+    border-radius: var(--radius-m);
+    border: 1px solid rgba(255, 255, 255, 0.32);
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 12px 34px rgba(19, 16, 14, 0.08);
+  }
+
+  .services-overview-card h3 {
+    font-size: clamp(1.05rem, 1.2vw, 1.2rem);
+    line-height: 1.35;
+  }
+
+  .services-overview-card p {
+    color: var(--color-muted);
+  }
+
+  .services-overview-icon {
+    width: 2.9rem;
+    height: 2.9rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 14px;
+    color: #fefcf9;
+    background: linear-gradient(145deg, rgba(22, 21, 20, 0.92), rgba(22, 21, 20, 0.72));
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  }
+
+  .services-overview-icon :global(svg) {
+    width: 1.3rem;
+    height: 1.3rem;
+  }
+
+  .services-overview-link {
+    width: fit-content;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.62rem;
+    text-decoration: none;
+    color: var(--color-ink);
+    font-size: 0.74rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-top: 0.15rem;
+  }
+
+  .services-overview-link-text {
+    line-height: 1;
+  }
+
+  .services-overview-link-icon {
+    width: 2rem;
+    height: 2rem;
+    border: 1px solid rgba(27, 25, 22, 0.16);
+    border-radius: 0.42rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-ink);
+    background: rgba(255, 255, 255, 0.86);
+    transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+  }
+
+  .services-overview-link-icon :global(svg) {
+    width: 1rem;
+    height: 1rem;
+    display: block;
+  }
+
+  .services-overview-link:hover .services-overview-link-icon,
+  .services-overview-link:focus-visible .services-overview-link-icon {
+    transform: translateX(2px);
+    background: #ffffff;
+    border-color: rgba(27, 25, 22, 0.26);
+  }
+
+  .services-overview-link:focus-visible {
+    outline: none;
+  }
+
+  .services-overview-link:focus-visible .services-overview-link-text {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .services-content-grid {
+    display: grid;
+    gap: clamp(1.4rem, 3vw, 2.6rem);
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+    align-items: center;
+  }
+
+  .services-content-media {
+    border-radius: 0;
+    overflow: hidden;
+    box-shadow: 0 24px 58px rgba(19, 16, 14, 0.16);
+    border: 1px solid rgba(27, 25, 22, 0.08);
+  }
+
+  .services-content-media :global(img) {
+    width: 100%;
+    height: 100%;
+    min-height: 340px;
+    object-fit: cover;
+    border-radius: 0;
+  }
+
+  .services-check-list {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .services-check-item {
+    display: flex;
+    gap: 0.6rem;
+    align-items: flex-start;
+  }
+
+  .services-check-item :global(svg) {
+    width: 1.2rem;
+    height: 1.2rem;
+    color: var(--color-warning);
+    flex-shrink: 0;
+    margin-top: 0.24rem;
+  }
+
+  .services-check-item p {
+    color: var(--color-ink);
+  }
+
+  .services-content--reverse .services-content-media {
+    order: 2;
+  }
+
+  .services-content--reverse .services-content-copy {
+    order: 1;
+  }
+
+  .services-benefits-grid {
+    display: grid;
+    gap: 0.85rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .services-benefit-card {
+    display: grid;
+    gap: 0.5rem;
+    padding: 1rem;
+    border-radius: 14px;
+    border: 1px solid rgba(27, 25, 22, 0.1);
+    background: rgba(255, 255, 255, 0.94);
+  }
+
+  .services-benefit-icon {
+    width: 2rem;
+    height: 2rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    color: #fefcf9;
+    background: rgba(22, 21, 20, 0.82);
+  }
+
+  .services-benefit-icon :global(svg) {
+    width: 1.1rem;
+    height: 1.1rem;
+  }
+
+  .services-benefit-card h3 {
+    font-size: 1rem;
+    line-height: 1.3;
+  }
+
+  .services-benefit-card p {
+    font-size: 0.95rem;
+  }
+
+  .services-cta {
+    text-align: center;
+    justify-items: center;
+  }
+
+  @media (max-width: 1080px) {
+    .services-benefits-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (max-width: 980px) {
+    .services-overview {
+      padding-top: 2rem;
+    }
+
+    .services-content-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .services-content--reverse .services-content-media,
+    .services-content--reverse .services-content-copy {
+      order: initial;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .services-actions {
+      width: 100%;
+    }
+
+    .services-actions .btn {
+      width: 100%;
+    }
+
+    .services-content-media :global(img) {
+      min-height: 250px;
+    }
+
+    .services-overview-card {
+      padding: 1.25rem;
+    }
+  }
+
+</style>

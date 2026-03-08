@@ -1,0 +1,88 @@
+slug: energy-upgrade
+order: 4
+title: Building Energy Upgrade
+summary: >-
+  Reduce your energy bills, improve daily comfort, and unlock government subsidy
+  programs with targeted building envelope and systems upgrades.
+body: >-
+  We assess your property's energy profile and design a custom upgrade package that
+  may include thermal insulation, high-performance glazing, solar photovoltaic systems,
+  and HVAC improvements. Our team manages the complete process — from initial energy
+  audit and government subsidy application through to installation, commissioning, and
+  performance verification. Energy upgrades are one of the highest-return investments
+  you can make in your property, with measurable improvements in monthly running costs
+  and indoor comfort from the moment the work is complete.
+bullets:
+  - Energy audit, assessment, and tailored upgrade proposal
+  - Thermal insulation, glazing, and envelope improvements
+  - Solar PV systems, HVAC upgrades, and subsidy program management
+hero:
+  image: "@assets/images/services/energy-upgrade/hero/image.jpg"
+  alt: Residential rooftop with solar panel installation
+sections:
+  - eyebrow: Assessment & Planning
+    title: Targeted interventions for immediate and lasting energy gains
+    paragraphs:
+      - >-
+        We identify the highest-impact upgrade opportunities in your building's insulation,
+        openings, and mechanical systems, based on a thorough assessment of its current
+        energy profile. The upgrade package is prioritized by payback period, operational
+        comfort improvements, and long-term reduction of monthly energy costs.
+      - >-
+        We also handle the application process for government energy subsidy programs
+        (including Exoikonomo), ensuring you maximize the financial support available
+        for your specific property type and upgrade scope.
+    tone: surface
+    images:
+      - image: "@assets/images/services/energy-upgrade/sections/0/images/0/image.jpg"
+        alt: Solar installation crew working on residential rooftop
+      - image: "@assets/images/services/energy-upgrade/sections/0/images/1/image.jpg"
+        alt: Close-up of solar panel installation detail
+    actions:
+      - label: Open the cost calculator
+        href: '/en/calculator'
+        variant: outline
+  - eyebrow: Installation & Commissioning
+    title: Safe installation with measurable, verified performance
+    paragraphs:
+      - >-
+        Installation is carried out with full technical supervision and structured
+        quality checkpoints for envelope continuity, equipment setup, and final system
+        commissioning. Every detail is inspected before signoff.
+      - >-
+        After delivery, we review performance indicators with you so you can confirm
+        that the expected energy improvement is achieved in practice — not just on paper.
+        You invest in energy upgrades once; we make sure you see the return.
+    tone: cream
+    images:
+      - image: "@assets/images/services/energy-upgrade/sections/1/images/0/image.jpg"
+        alt: Technician servicing building HVAC equipment on facade
+      - image: "@assets/images/services/energy-upgrade/sections/1/images/1/image.jpg"
+        alt: Modern building facade with upgraded HVAC systems
+importance:
+  title: Why energy upgrades are a smart investment
+  intro: >-
+    Energy upgrades directly and measurably affect your monthly running costs,
+    thermal comfort year-round, and the long-term market value of your property.
+    With available government subsidy programs, the net investment is often far
+    lower than most owners expect.
+  points:
+    - Lowers monthly energy consumption and utility bills from day one.
+    - Improves indoor thermal comfort in both summer heat and winter cold.
+    - Reduces strain and maintenance costs on mechanical equipment.
+    - Strengthens eligibility for current and future government subsidy programs.
+  icon: mdi:check-circle-outline
+gallery:
+  - image: "@assets/images/services/energy-upgrade/gallery/0/image.jpg"
+    alt: Solar panels producing clean, renewable energy
+  - image: "@assets/images/services/energy-upgrade/gallery/1/image.jpg"
+    alt: Solar installation crew on residential rooftop
+  - image: "@assets/images/services/energy-upgrade/gallery/2/image.jpg"
+    alt: Installed solar panel array in detail
+  - image: "@assets/images/services/energy-upgrade/gallery/3/image.jpg"
+    alt: Building facade HVAC service and upgrade
+  - image: "@assets/images/services/energy-upgrade/gallery/4/image.jpg"
+    alt: Upgraded building systems on exterior facade
+status: published
+updatedAt: '2026-03-03'
+pubDate: '2026-03-03'

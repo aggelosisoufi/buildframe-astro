@@ -1,0 +1,568 @@
+---
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+
+interface StatItem {
+  title: string;
+  text: string;
+  icon?: string;
+}
+
+interface ActionPoint {
+  title: string;
+  text: string;
+  icon: string;
+}
+
+import { Icon } from "astro-icon/components";
+
+interface Props {
+  heroImage: ImageMetadata;
+  heroImageAlt: string;
+  heroEyebrow: string;
+  heroBreadcrumbHomeLabel?: string;
+  heroBreadcrumbHomeHref?: string;
+  heroBreadcrumbCurrentLabel?: string;
+  heroTitle: string;
+  heroParagraphs: string[];
+  swipeImage: ImageMetadata;
+  swipeImageAlt: string;
+  mottoEyebrow: string;
+  mottoTitle: string;
+  mottoText: string;
+  statsTitle: string;
+  stats: StatItem[];
+  founderEyebrow: string;
+  founderTitle: string;
+  founderText: string;
+  founderName: string;
+  founderRole: string;
+  founderImage: ImageMetadata;
+  founderImageAlt: string;
+  actionImage: ImageMetadata;
+  actionImageAlt: string;
+  actionEyebrow: string;
+  actionTitle: string;
+  actionText: string;
+  actionPoints: ActionPoint[];
+}
+
+const {
+  heroImage,
+  heroImageAlt,
+  heroEyebrow,
+  heroBreadcrumbHomeLabel,
+  heroBreadcrumbHomeHref,
+  heroBreadcrumbCurrentLabel,
+  heroTitle,
+  heroParagraphs,
+  swipeImage,
+  swipeImageAlt,
+  mottoEyebrow,
+  mottoTitle,
+  mottoText,
+  statsTitle,
+  stats,
+  founderEyebrow,
+  founderTitle,
+  founderText,
+  founderName,
+  founderRole,
+  founderImage,
+  founderImageAlt,
+  actionImage,
+  actionImageAlt,
+  actionEyebrow,
+  actionTitle,
+  actionText,
+  actionPoints,
+} = Astro.props;
+
+const defaultStatIcons = [
+  "mdi:flag-outline",
+  "mdi:check-circle-outline",
+  "mdi:target",
+];
+
+const showHeroBreadcrumb = Boolean(
+  heroBreadcrumbHomeLabel && heroBreadcrumbHomeHref && heroBreadcrumbCurrentLabel,
+);
+---
+
+<section class="about-hero" data-about-hero>
+  <div class="about-hero-media">
+    <Image
+      src={heroImage}
+      alt={heroImageAlt}
+      loading="eager"
+      fetchpriority="high"
+      decoding="async"
+      quality={85}
+      widths={[768, 1280, 1920]}
+      sizes="100vw"
+    />
+  </div>
+  <div class="about-hero-panel" data-about-hero-panel>
+    {
+      showHeroBreadcrumb ? (
+        <nav class="about-hero-breadcrumb" aria-label="Breadcrumb">
+          <a href={heroBreadcrumbHomeHref}>{heroBreadcrumbHomeLabel}</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">{heroBreadcrumbCurrentLabel}</span>
+        </nav>
+      ) : (
+        <span class="eyebrow about-hero-eyebrow">{heroEyebrow}</span>
+      )
+    }
+    <h1>{heroTitle}</h1>
+    <div class="about-hero-copy">
+      {heroParagraphs.map((paragraph) => (
+        <p data-about-hero-copy>{paragraph}</p>
+      ))}
+    </div>
+  </div>
+</section>
+
+<section class="about-swipe" data-about-swipe>
+  <div class="about-swipe-media">
+    <Image
+      src={swipeImage}
+      alt={swipeImageAlt}
+      loading="lazy"
+      decoding="async"
+      quality={82}
+      widths={[640, 1024, 1600]}
+      sizes="100vw"
+    />
+  </div>
+  <div class="about-swipe-mask" data-about-swipe-mask></div>
+  <div class="about-swipe-overlay" aria-hidden="true"></div>
+  <div class="about-swipe-content">
+    <span class="eyebrow" data-about-swipe-text>{mottoEyebrow}</span>
+    <h2 data-about-swipe-text>{mottoTitle}</h2>
+    <p data-about-swipe-text>{mottoText}</p>
+  </div>
+</section>
+
+<section class="section about-stats">
+  <div class="container stack">
+    <h2 class="about-stats-title">{statsTitle}</h2>
+    <div class="about-stats-grid">
+      {stats.map((stat, index) => {
+        const iconName = stat.icon ?? defaultStatIcons[index] ?? "mdi:flag-variant";
+
+        return (
+          <div class="about-stat-card">
+            <span class="about-stat-icon" aria-hidden="true">
+              <Icon name={iconName} />
+            </span>
+            <h3>{stat.title}</h3>
+            <p>{stat.text}</p>
+          </div>
+        );
+      })}
+    </div>
+  </div>
+</section>
+
+<section class="section about-founder" data-about-founder>
+  <div class="container about-founder-grid">
+    <div class="about-founder-copy stack-tight">
+      <span class="eyebrow">{founderEyebrow}</span>
+      <h2>{founderTitle}</h2>
+      <p>{founderText}</p>
+      <div class="about-founder-signature">
+        <span>{founderName}</span>
+        <span>{founderRole}</span>
+      </div>
+    </div>
+    <div class="about-founder-media">
+      <div class="about-founder-frame">
+        <Image
+          data-about-founder-image
+          src={founderImage}
+          alt={founderImageAlt}
+          loading="lazy"
+          decoding="async"
+          quality={82}
+          widths={[480, 720, 960]}
+          sizes="(max-width: 900px) 100vw, 50vw"
+        />
+        <span class="about-founder-cover" data-about-founder-cover></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="about-action" data-about-action>
+  <div class="about-action-media">
+    <Image
+      src={actionImage}
+      alt={actionImageAlt}
+      loading="lazy"
+      decoding="async"
+      quality={82}
+      widths={[768, 1280, 1920]}
+      sizes="100vw"
+    />
+  </div>
+  <div class="about-action-panel" data-about-action-panel>
+    <span class="eyebrow">{actionEyebrow}</span>
+    <h2>{actionTitle}</h2>
+    <p>{actionText}</p>
+    <div class="about-action-grid">
+      {actionPoints.map((point) => (
+        <div class="about-action-item">
+          <span class="about-action-icon" aria-hidden="true">
+            <Icon name={point.icon} />
+          </span>
+          <h3>{point.title}</h3>
+          <p>{point.text}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  import { initAboutMotion } from "../scripts/aboutMotion";
+
+  initAboutMotion();
+</script>
+
+<style>
+  .about-hero {
+    position: relative;
+    min-height: 100vh;
+    overflow: hidden;
+    color: #f9f4ed;
+  }
+
+  .about-hero-media {
+    position: absolute;
+    inset: 0;
+  }
+
+  .about-hero-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(0.2) contrast(1.05);
+  }
+
+  .about-hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(120deg, rgba(10, 9, 8, 0.25), rgba(10, 9, 8, 0.65));
+  }
+
+  .about-hero-panel {
+    position: absolute;
+    max-width: clamp(22rem, 38vw, 560px);
+    top: var(--about-header-offset, 0px);
+    right: 0;
+    transform: translate3d(100%, 0, 0);
+    padding: clamp(2.5rem, 6vw, 4rem);
+    display: grid;
+    gap: 1.4rem;
+    background: rgba(12, 11, 10, 0.82);
+    backdrop-filter: blur(4px);
+    border-left: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: -30px 0 60px rgba(0, 0, 0, 0.35);
+    z-index: 2;
+  }
+
+  .about-hero-eyebrow {
+    color: rgba(249, 244, 237, 0.75);
+  }
+
+  .about-hero-breadcrumb {
+    display: inline-flex;
+    gap: 0.55rem;
+    align-items: center;
+    font-size: 0.8rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.75);
+  }
+
+  .about-hero-breadcrumb a {
+    color: rgba(255, 255, 255, 0.85);
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  .about-hero-breadcrumb a:hover {
+    color: #ffffff;
+  }
+
+  .about-hero h1 {
+    font-size: clamp(2.2rem, 4.6vw, 3.4rem);
+    line-height: 1.1;
+  }
+
+  .about-hero-copy {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .about-hero-copy p {
+    color: rgba(249, 244, 237, 0.78);
+  }
+
+  .about-swipe {
+    position: relative;
+    min-height: 70vh;
+    overflow: hidden;
+    display: grid;
+    align-items: center;
+    background: #c9c3b8;
+    color: #fefbf6;
+  }
+
+  .about-swipe-media,
+  .about-swipe-overlay,
+  .about-swipe-mask {
+    position: absolute;
+    inset: 0;
+  }
+
+  .about-swipe-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .about-swipe-mask {
+    background: #c9c3b8;
+    z-index: 2;
+  }
+
+  .about-swipe-overlay {
+    background: linear-gradient(120deg, rgba(10, 9, 8, 0.25), rgba(10, 9, 8, 0.6));
+    z-index: 1;
+  }
+
+  .about-swipe-content {
+    position: relative;
+    z-index: 3;
+    width: min(520px, 90%);
+    margin-left: clamp(1.5rem, 8vw, 6rem);
+    display: grid;
+    gap: 1rem;
+  }
+
+  .about-swipe-content p {
+    color: rgba(249, 244, 237, 0.85);
+  }
+
+  .about-stats {
+    background: var(--color-cream);
+  }
+
+  .about-stats-grid {
+    display: grid;
+    gap: clamp(1.2rem, 2vw, 2rem);
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  }
+
+  .about-stats-title {
+    text-align: center;
+    position: relative;
+    display: inline-block;
+    align-self: center;
+    padding-bottom: 1.2rem;
+  }
+
+  .about-stats-title::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 0.15rem;
+    transform: translateX(-50%);
+    width: clamp(140px, 28vw, 260px);
+    height: 16px;
+    background-repeat: no-repeat;
+    background-size: contain;
+    background-position: center;
+    opacity: 0.95;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='16' viewBox='0 0 260 16' fill='none'><path d='M6 13 C 16 2, 44 2, 78 6 S 160 12, 254 10' stroke='%23A24C2B' stroke-width='5' stroke-linecap='round'/></svg>");
+  }
+
+  .about-stat-card {
+    padding: clamp(1.6rem, 2.6vw, 2.4rem) clamp(1.4rem, 2.4vw, 2rem);
+    border-radius: 24px;
+    background: #e7dfd5;
+    display: grid;
+    gap: 0.8rem;
+    text-align: center;
+  }
+
+  .about-stat-icon {
+    width: 64px;
+    height: 64px;
+    border-radius: 999px;
+    margin: 0 auto;
+    background: var(--color-warning);
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 16px 30px rgba(242, 163, 58, 0.35);
+  }
+
+  .about-stat-icon :global(svg) {
+    width: 26px;
+    height: 26px;
+    display: block;
+  }
+
+  .about-stat-card h3 {
+    font-size: clamp(1.1rem, 1.6vw, 1.5rem);
+    color: var(--color-ink);
+  }
+
+  .about-stat-card p {
+    max-width: 26ch;
+    margin: 0 auto;
+  }
+
+  .about-founder {
+    background: var(--color-sand);
+  }
+
+  .about-founder-grid {
+    display: grid;
+    gap: 2rem;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    align-items: center;
+  }
+
+  .about-founder-copy p {
+    color: var(--color-muted);
+  }
+
+  .about-founder-signature {
+    display: grid;
+    gap: 0.2rem;
+    font-weight: 600;
+    color: var(--color-ink);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-top: 0.5rem;
+  }
+
+  .about-founder-signature span:last-child {
+    font-size: 0.75rem;
+    color: var(--color-soft);
+    letter-spacing: 0.28em;
+  }
+
+  .about-founder-frame {
+    position: relative;
+    overflow: hidden;
+    min-height: 320px;
+    background: #d9d1c6;
+  }
+
+  .about-founder-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .about-founder-cover {
+    position: absolute;
+    inset: 0;
+    background: #d9d1c6;
+    transform-origin: left;
+  }
+
+  .about-action {
+    position: relative;
+    padding: clamp(3rem, 8vw, 6rem) 0;
+    overflow: hidden;
+    color: #f9f4ed;
+  }
+
+  .about-action-media {
+    position: absolute;
+    inset: 0;
+  }
+
+  .about-action-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(0.2) contrast(1.05);
+  }
+
+  .about-action::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(120deg, rgba(10, 9, 8, 0.45), rgba(10, 9, 8, 0.8));
+  }
+
+  .about-action-panel {
+    position: relative;
+    z-index: 2;
+    width: min(720px, 92%);
+    margin: 0 auto;
+    padding: clamp(2rem, 5vw, 3.5rem);
+    background: rgba(16, 15, 14, 0.78);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    display: grid;
+    gap: 1.5rem;
+    backdrop-filter: blur(6px);
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.35);
+  }
+
+  .about-action-panel p {
+    color: rgba(249, 244, 237, 0.78);
+  }
+
+  .about-action-grid {
+    display: grid;
+    gap: 1.8rem;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  }
+
+  .about-action-item {
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: var(--radius-m);
+    padding: 1.25rem;
+    display: grid;
+    gap: 0.6rem;
+  }
+
+  .about-action-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.12);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+  }
+
+  .about-action-icon :global(svg) {
+    width: 20px;
+    height: 20px;
+    display: block;
+  }
+
+  .about-action-item h3 {
+    color: #ffffff;
+    font-size: clamp(1rem, 1.2vw, 1.15rem);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .about-hero-panel {
+      transform: none;
+    }
+  }
+</style>

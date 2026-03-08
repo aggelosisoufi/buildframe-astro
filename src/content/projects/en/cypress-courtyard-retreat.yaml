@@ -1,0 +1,72 @@
+slug: cypress-courtyard-retreat
+featured: true
+title: Cypress Courtyard Retreat
+summary: A fictional hospitality courtyard concept used as a complete content and media demo.
+description:
+  - The project record showcases how long-form copy, icons, and galleries flow through project detail templates.
+  - Imagery is project visual-only and not tied to real clients, architects, or photographers.
+location: Cypress Valley
+year: '2024'
+category: Hospitality
+workType: Renovation
+cover:
+  image: "@assets/images/cypress-courtyard-retreat/cover/image.jpg"
+  alt: project visual cover for Cypress Courtyard Retreat
+highlights:
+  - Sequential room turnover planning
+  - Durable finish palette for high traffic
+  - Unified visual language across indoor-outdoor zones
+infoBlocks:
+  - title: Details
+    items:
+      - icon: mdi:ruler-square
+        text: 'Guest capacity: 28 keys (sample)'
+      - icon: mdi:map-outline
+        text: 'Site area: 2,050 m2 (sample)'
+      - icon: mdi:calendar-outline
+        text: Operating season protected during works
+  - title: Spaces
+    items:
+      - icon: mdi:plus
+        text: 'Courtyard: Shared lounge and dining'
+      - icon: mdi:plus
+        text: 'Rooms: Bathroom and finish upgrades'
+      - icon: mdi:plus
+        text: 'Service spine: Back-of-house support'
+  - title: Amenities
+    items:
+      - icon: mdi:shield-check-outline
+        text: Sample fire and safety package
+      - icon: mdi:air-conditioner
+        text: Room-by-room climate strategy
+      - icon: mdi:leaf
+        text: Efficient water and lighting controls
+slider:
+  - image: "@assets/images/cypress-courtyard-retreat/slider/0/image.jpg"
+    alt: Cypress Courtyard Retreat slider 1 project visual
+  - image: "@assets/images/cypress-courtyard-retreat/slider/1/image.jpg"
+    alt: Cypress Courtyard Retreat slider 2 project visual
+  - image: "@assets/images/cypress-courtyard-retreat/slider/2/image.jpg"
+    alt: Cypress Courtyard Retreat slider 3 project visual
+  - image: "@assets/images/cypress-courtyard-retreat/slider/3/image.jpg"
+    alt: Cypress Courtyard Retreat slider 4 project visual
+  - image: "@assets/images/cypress-courtyard-retreat/slider/4/image.jpg"
+    alt: Cypress Courtyard Retreat slider 5 project visual
+  - image: "@assets/images/cypress-courtyard-retreat/slider/5/image.jpg"
+    alt: Cypress Courtyard Retreat slider 6 project visual
+gallery:
+  - image: "@assets/images/cypress-courtyard-retreat/gallery/0/image.jpg"
+    alt: Cypress Courtyard Retreat gallery image 1 project visual
+  - image: "@assets/images/cypress-courtyard-retreat/gallery/1/image.jpg"
+    alt: Cypress Courtyard Retreat gallery image 2 project visual
+  - image: "@assets/images/cypress-courtyard-retreat/gallery/2/image.jpg"
+    alt: Cypress Courtyard Retreat gallery image 3 project visual
+  - image: "@assets/images/cypress-courtyard-retreat/gallery/3/image.jpg"
+    alt: Cypress Courtyard Retreat gallery image 4 project visual
+  - image: "@assets/images/cypress-courtyard-retreat/gallery/4/image.jpg"
+    alt: Cypress Courtyard Retreat gallery image 5 project visual
+  - image: "@assets/images/cypress-courtyard-retreat/gallery/5/image.jpg"
+    alt: Cypress Courtyard Retreat gallery image 6 project visual
+status: published
+updatedAt: '2026-02-28'
+pubDate: '2026-02-20'

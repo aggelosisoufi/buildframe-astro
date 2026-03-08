@@ -1,0 +1,88 @@
+slug: permits-study-supervision
+order: 5
+title: Permits, Study & Supervision
+summary: >-
+  Expert management of building permits, technical studies, and full-cycle site
+  supervision — so your project stays compliant, on track, and legally sound.
+body: >-
+  Navigating Greek construction regulations doesn't have to be complicated or
+  stressful. Our team handles the complete administrative and technical groundwork
+  that keeps your project legally compliant and on schedule. From small-scale permit
+  approvals to full architectural and structural studies, site supervision, and
+  compliance reporting — we coordinate all the documentation, authority submissions,
+  and on-site oversight so you can focus on your project, not the paperwork.
+bullets:
+  - Small-scale permits, approvals, and authority submissions
+  - Architectural, structural, and engineering studies
+  - Professional site supervision, reporting, and compliance tracking
+hero:
+  image: "@assets/images/services/permits-study-supervision/hero/image.jpg"
+  alt: Architectural drawings and technical planning desk
+sections:
+  - eyebrow: Documentation & Permits
+    title: Permits and approvals managed without delays or gaps
+    paragraphs:
+      - >-
+        We prepare and submit every document required to keep your project legally
+        compliant and moving forward. Each submission step is scheduled against real
+        authority timelines, so approvals don't become a bottleneck that stalls
+        your construction progress.
+      - >-
+        You receive clear checklists, document requirements, and milestone updates
+        at every stage — no surprises, no scrambling for missing paperwork, and no
+        last-minute compliance issues that push back your build start date.
+    tone: surface
+    images:
+      - image: "@assets/images/services/permits-study-supervision/sections/0/images/0/image.jpg"
+        alt: Technical documents and blueprint review on planning desk
+      - image: "@assets/images/services/permits-study-supervision/sections/0/images/1/image.jpg"
+        alt: Detailed design documents and planning materials
+  - eyebrow: Site Supervision
+    title: Field supervision directly linked to the approved technical study
+    paragraphs:
+      - >-
+        During execution, we compare on-site progress against approved plans, technical
+        specifications, and compliance obligations at every critical phase. This creates
+        full traceability, minimizes rework, and ensures the final build matches the
+        licensed scope precisely.
+      - >-
+        Our supervision reports provide you with consistent documentation of site progress
+        and quality checks — protecting your investment and giving you confidence that
+        every phase of the project meets both technical and regulatory standards.
+    tone: cream
+    images:
+      - image: "@assets/images/services/permits-study-supervision/sections/1/images/0/image.jpg"
+        alt: Project milestone documentation and progress reporting
+      - image: "@assets/images/services/permits-study-supervision/sections/1/images/1/image.jpg"
+        alt: Construction site management and supervision overview
+    actions:
+      - label: Book a project review
+        href: '/en/contact'
+        variant: outline
+importance:
+  title: Why permits and supervision matter
+  intro: >-
+    Permits and technical studies are the control layer that keeps your construction
+    legally sound, technically consistent, and on schedule. Cutting corners here
+    leads to stop-work orders, costly rework, or worse — structures that don't comply
+    with safety regulations.
+  points:
+    - Prevents compliance delays, rejection notices, and approval failures.
+    - Aligns design intent with buildable technical details from the start.
+    - Provides accountability and traceability through supervised execution.
+    - Protects your decisions with documented progress visibility at every phase.
+  icon: mdi:check-circle-outline
+gallery:
+  - image: "@assets/images/services/permits-study-supervision/gallery/0/image.jpg"
+    alt: Technical study documents and construction planning materials
+  - image: "@assets/images/services/permits-study-supervision/gallery/1/image.jpg"
+    alt: Permit documentation and submission process
+  - image: "@assets/images/services/permits-study-supervision/gallery/2/image.jpg"
+    alt: Blueprint review and technical requirement analysis
+  - image: "@assets/images/services/permits-study-supervision/gallery/3/image.jpg"
+    alt: Progress reporting and site control documentation
+  - image: "@assets/images/services/permits-study-supervision/gallery/4/image.jpg"
+    alt: On-site supervision and compliance workflow
+status: published
+updatedAt: '2026-03-03'
+pubDate: '2026-03-03'

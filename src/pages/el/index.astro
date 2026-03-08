@@ -1,0 +1,159 @@
+---
+import Layout from "src/layouts/Layout.astro";
+import Metadata from "src/components/Metadata.astro";
+import Header from "src/components/Header.astro";
+import Footer from "src/components/Footer.astro";
+import HeroVideo from "src/components/HeroVideo.astro";
+import HomeServicesSection from "src/components/home/HomeServicesSection.astro";
+import HomeAboutSection from "src/components/home/HomeAboutSection.astro";
+import HomeStatsSection from "src/components/home/HomeStatsSection.astro";
+import HomeFounderSection from "src/components/home/HomeFounderSection.astro";
+import HomeWorkSection from "src/components/home/HomeWorkSection.astro";
+
+import {
+  getNavigation,
+  getProjects,
+  getServices,
+  getSiteSettings,
+  mapProjectSummary,
+  mapServiceSummary,
+} from "src/lib/content";
+
+const locale = (Astro.currentLocale ?? "el") as "en" | "el";
+const settings = await getSiteSettings(locale);
+const navigation = await getNavigation(locale);
+const services = await getServices(locale, { publishedOnly: true });
+const projects = await getProjects(locale, { publishedOnly: true });
+
+const servicesSorted = services
+  .slice()
+  .sort((a, b) => (a.data.order ?? 0) - (b.data.order ?? 0));
+const serviceSummaries = servicesSorted.map((service) =>
+  mapServiceSummary(service, locale),
+);
+
+const featuredProjects = projects.filter((project) => project.data.featured);
+const rankedProjects = featuredProjects.length
+  ? [...featuredProjects, ...projects.filter((project) => !project.data.featured)]
+  : projects;
+const homeWorkProjects = rankedProjects
+  .slice(0, 3)
+  .map((project) => mapProjectSummary(project, locale));
+
+const footerNav = settings.footer.navigation;
+const socialLinks = [
+  { name: "mdi:facebook", href: settings.ui.social.facebookHref, label: settings.ui.social.facebookLabel },
+  { name: "mdi:instagram", href: settings.ui.social.instagramHref, label: settings.ui.social.instagramLabel },
+  { name: "mdi:linkedin", href: settings.ui.social.linkedinHref, label: settings.ui.social.linkedinLabel },
+  { name: "mdi:youtube", href: settings.ui.social.youtubeHref, label: settings.ui.social.youtubeLabel },
+];
+
+const footerBadges = settings.footer.badges;
+
+const footerTitles = settings.footer.titles;
+const heroPrimaryLabel = settings.ui.requestQuoteLabel;
+const heroSecondaryLabel = "Ανακαλύψτε υπηρεσίες";
+
+const seo = {
+  title: settings.seo.title,
+  description: settings.seo.description,
+  siteName: settings.brand.name,
+  openGraphImage: settings.seo.openGraphImage,
+  robots: settings.seo.robots,
+};
+---
+
+<Layout>
+  <head slot="head">
+    <Metadata seo={seo} />
+  </head>
+
+  <Header
+    brandName={settings.brand.name}
+    brandTagline={settings.brand.tagline}
+    brandLogo={settings.brand.logo}
+    brandLogoAlt={settings.brand.logoAlt}
+    homeHref={`/${locale}`}
+    navItems={navigation.items}
+    services={serviceSummaries}
+    cta={navigation.cta}
+    menuLabel={settings.ui.menuLabel}
+    closeLabel={settings.ui.closeLabel}
+    variant="overlay"
+    showCta={false}
+    animate={true}
+  />
+
+  <main>
+    <HeroVideo
+      eyebrow={settings.pages.home.heroEyebrow}
+      title={settings.pages.home.heroTitle}
+      text={settings.pages.home.heroText}
+      primaryCta={{
+        label: heroPrimaryLabel,
+        href: `/${locale}/contact`,
+      }}
+      secondaryCta={{
+        label: heroSecondaryLabel,
+        href: `/${locale}/services`,
+      }}
+      videoSrc="/media/hero.mp4"
+    />
+
+    <HomeServicesSection
+      title={settings.pages.services.title}
+      intro={settings.pages.home.servicesIntro}
+      ctaLabel={settings.pages.services.ctaLabel}
+      services={serviceSummaries}
+    />
+
+    <HomeAboutSection
+      title={settings.pages.about.title}
+      description={settings.pages.about.intro}
+      speed={settings.pages.home.aboutScroller?.speed}
+      gap={settings.pages.home.aboutScroller?.gap}
+      width={settings.pages.home.aboutScroller?.width}
+      images={settings.pages.home.aboutScroller?.images ?? []}
+      imageAlts={settings.pages.home.aboutScroller?.imageAlts ?? []}
+    />
+
+    <HomeStatsSection stats={settings.pages.home.stats ?? []} />
+
+    <HomeFounderSection
+      founderEyebrow={settings.pages.home.founder?.eyebrow ?? ""}
+      founderTitle={settings.pages.home.founder?.title ?? ""}
+      founderText={settings.pages.home.founder?.text ?? ""}
+      founderName={settings.pages.home.founder?.name ?? ""}
+      founderRole={settings.pages.home.founder?.role ?? ""}
+      founderImage={settings.pages.home.founder?.image}
+      founderImageAlt={settings.pages.home.founder?.imageAlt ?? ""}
+    />
+
+    <HomeWorkSection
+      title={settings.pages.home.workTitle}
+      description={settings.pages.home.projectsIntro}
+      ctaLabel={settings.pages.projects.ctaLabel}
+      projects={homeWorkProjects}
+    />
+  </main>
+
+  <Footer
+    brandName={settings.brand.name}
+    tagline={settings.footer.tagline}
+    brandLogo={settings.brand.logo}
+    brandLogoAlt={settings.brand.logoAlt}
+    note={settings.footer.note}
+    navigation={footerNav}
+    quickLinksTitle={footerTitles.quickLinks}
+    servicesTitle={footerTitles.services}
+    certificationsTitle={footerTitles.certifications}
+    creditPrefix={settings.footer.creditPrefix}
+    creditLabel={settings.footer.creditLabel}
+    creditHref={settings.footer.creditHref}
+    socialLinks={socialLinks}
+    badges={footerBadges}
+    services={serviceSummaries}
+    phone={settings.brand.phone}
+    email={settings.brand.email}
+  />
+</Layout>

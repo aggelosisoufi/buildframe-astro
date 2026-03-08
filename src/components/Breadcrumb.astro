@@ -1,0 +1,73 @@
+---
+import { Icon } from "astro-icon/components";
+
+interface Props {
+  homeLabel: string;
+  homeHref: string;
+  currentLabel: string;
+  currentHref: string;
+  separatorIcon?: string;
+}
+
+const {
+  homeLabel,
+  homeHref,
+  currentLabel,
+  currentHref,
+  separatorIcon = "mdi:chevron-right",
+} = Astro.props;
+---
+
+<section class="breadcrumb-section" aria-label="Breadcrumb">
+  <div class="container">
+    <nav class="breadcrumb">
+      <a class="breadcrumb-link" href={homeHref}>{homeLabel}</a>
+      <Icon class="breadcrumb-icon" name={separatorIcon} aria-hidden="true" />
+      <a class="breadcrumb-link breadcrumb-current" href={currentHref}>
+        {currentLabel}
+      </a>
+    </nav>
+  </div>
+</section>
+
+<style>
+  .breadcrumb-section {
+    padding: 1.5rem 0 1.5rem;
+  }
+
+  .breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    font-size: 0.95rem;
+    letter-spacing: 0.02em;
+  }
+
+  .breadcrumb-link {
+    text-decoration: none;
+    color: var(--color-ink);
+    transition: color 0.2s ease;
+  }
+
+  .breadcrumb-link:first-child {
+    color: var(--color-warning);
+  }
+
+  .breadcrumb-link:hover {
+    color: var(--color-accent);
+  }
+
+  .breadcrumb-current {
+    font-weight: 500;
+  }
+
+  .breadcrumb-sep {
+    color: var(--color-soft);
+  }
+
+  .breadcrumb-icon {
+    width: 18px;
+    height: 18px;
+    color: var(--color-soft);
+  }
+</style>

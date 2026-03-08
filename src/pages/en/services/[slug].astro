@@ -1,0 +1,191 @@
+---
+import Layout from "src/layouts/Layout.astro";
+import Metadata from "src/components/Metadata.astro";
+import Header from "src/components/Header.astro";
+import Footer from "src/components/Footer.astro";
+import ServiceDetail from "src/components/ServiceDetail.astro";
+
+import {
+  getNavigation,
+  getServiceStaticPaths,
+  getServices,
+  getSiteSettings,
+  mapServiceSummary,
+  pickLocalized,
+  pickLocalizedArray,
+} from "src/lib/content";
+
+export async function getStaticPaths() {
+  return getServiceStaticPaths("en");
+}
+
+const locale = (Astro.currentLocale ?? "en") as "en" | "el";
+const settings = await getSiteSettings(locale);
+const navigation = await getNavigation(locale);
+const slug = Astro.params.slug;
+if (!slug) {
+  return Astro.redirect(`/${locale}/services`);
+}
+
+const services = await getServices(locale, { publishedOnly: true });
+const service = services.find((entry) => entry.data.slug === slug);
+if (!service) {
+  return Astro.redirect(`/${locale}/services`);
+}
+
+const homeLabel = settings.ui.homeLabel;
+const resolveLocalizedHref = (value: string | { en: string; el: string }) =>
+  typeof value === "string" ? value : pickLocalized(value, locale);
+
+const servicesSorted = services
+  .slice()
+  .sort((a, b) => (a.data.order ?? 0) - (b.data.order ?? 0));
+const serviceSummaries = servicesSorted.map((entry) =>
+  mapServiceSummary(entry, locale),
+);
+
+const title = pickLocalized(service.data.title, locale);
+const summary = pickLocalized(service.data.summary, locale);
+const body = pickLocalized(service.data.body, locale);
+const bullets = pickLocalizedArray(service.data.bullets, locale);
+const heroImage = service.data.hero?.image;
+const heroAlt = service.data.hero?.alt
+  ? pickLocalized(service.data.hero.alt, locale)
+  : undefined;
+const gallery = service.data.gallery?.map((item) => ({
+  image: item.image,
+  alt: pickLocalized(item.alt, locale),
+  caption: item.caption ? pickLocalized(item.caption, locale) : undefined,
+}));
+const sections = service.data.sections?.map((section) => {
+  const eyebrow = section.eyebrow ? pickLocalized(section.eyebrow, locale).trim() : "";
+  return {
+    eyebrow: eyebrow ? eyebrow : undefined,
+    title: pickLocalized(section.title, locale),
+    paragraphs: pickLocalizedArray(section.paragraphs, locale),
+    tone: section.tone,
+    images: section.images?.map((item) => ({
+      image: item.image,
+      alt: pickLocalized(item.alt, locale),
+      caption: item.caption ? pickLocalized(item.caption, locale) : undefined,
+      captionBgColor: item.captionBgColor,
+      captionTextColor: item.captionTextColor,
+    })),
+    actions: section.actions?.map((action) => {
+      const href = resolveLocalizedHref(action.href);
+      return {
+        label: pickLocalized(action.label, locale),
+        href,
+        variant: action.variant,
+        external: action.external ?? /^https?:\/\//.test(href),
+      };
+    }),
+  };
+});
+const importance = service.data.importance
+  ? {
+      title: service.data.importance.title
+        ? pickLocalized(service.data.importance.title, locale)
+        : undefined,
+      intro: service.data.importance.intro
+        ? pickLocalized(service.data.importance.intro, locale)
+        : undefined,
+      points: service.data.importance.points
+        ? pickLocalizedArray(service.data.importance.points, locale)
+        : undefined,
+      icon: service.data.importance.icon,
+    }
+  : undefined;
+const serviceCtaLabel = service.data.cta
+  ? pickLocalized(service.data.cta.label, locale)
+  : undefined;
+const serviceCtaHref = service.data.cta?.href;
+
+const footerNav = settings.footer.navigation;
+const socialLinks = [
+  { name: "mdi:facebook", href: settings.ui.social.facebookHref, label: settings.ui.social.facebookLabel },
+  { name: "mdi:instagram", href: settings.ui.social.instagramHref, label: settings.ui.social.instagramLabel },
+  { name: "mdi:linkedin", href: settings.ui.social.linkedinHref, label: settings.ui.social.linkedinLabel },
+  { name: "mdi:youtube", href: settings.ui.social.youtubeHref, label: settings.ui.social.youtubeLabel },
+];
+
+const footerBadges = settings.footer.badges;
+
+const footerTitles = settings.footer.titles;
+
+const seo = {
+  title: `${title} | ${settings.brand.name}`,
+  description: summary,
+  siteName: settings.brand.name,
+  openGraphImage: settings.seo.openGraphImage,
+  robots: settings.seo.robots,
+};
+---
+
+<Layout>
+  <head slot="head">
+    <Metadata seo={seo} />
+  </head>
+
+  <Header
+    brandName={settings.brand.name}
+    brandTagline={settings.brand.tagline}
+    brandLogo={settings.brand.logo}
+    brandLogoAlt={settings.brand.logoAlt}
+    homeHref={`/${locale}`}
+    navItems={navigation.items}
+    services={serviceSummaries}
+    cta={navigation.cta}
+    menuLabel={settings.ui.menuLabel}
+    closeLabel={settings.ui.closeLabel}
+    variant="overlay"
+    backgroundColor="var(--color-surface)"
+  />
+
+  <main>
+    <ServiceDetail
+      title={title}
+      summary={summary}
+      body={body}
+      bullets={bullets}
+      heroImage={heroImage}
+      heroAlt={heroAlt}
+      sections={sections}
+      importance={importance}
+      gallery={gallery}
+      homeLabel={homeLabel}
+      homeHref={`/${locale}`}
+      parentLabel={settings.ui.servicesLabel}
+      parentHref={`/${locale}/services`}
+      galleryLabel={settings.ui.galleryLabel}
+      serviceCtaLabel={serviceCtaLabel}
+      serviceCtaHref={serviceCtaHref}
+      closeGalleryLabel={settings.ui.galleryControls.close}
+      previousImageLabel={settings.ui.galleryControls.previous}
+      nextImageLabel={settings.ui.galleryControls.next}
+      openImageLabel={settings.ui.galleryControls.open}
+      importanceFallbackTitle={settings.ui.serviceImportanceFallback.title}
+      importanceFallbackIntro={settings.ui.serviceImportanceFallback.intro}
+    />
+  </main>
+
+  <Footer
+    brandName={settings.brand.name}
+    tagline={settings.footer.tagline}
+    brandLogo={settings.brand.logo}
+    brandLogoAlt={settings.brand.logoAlt}
+    note={settings.footer.note}
+    navigation={footerNav}
+    quickLinksTitle={footerTitles.quickLinks}
+    servicesTitle={footerTitles.services}
+    certificationsTitle={footerTitles.certifications}
+    creditPrefix={settings.footer.creditPrefix}
+    creditLabel={settings.footer.creditLabel}
+    creditHref={settings.footer.creditHref}
+    socialLinks={socialLinks}
+    badges={footerBadges}
+    services={serviceSummaries}
+    phone={settings.brand.phone}
+    email={settings.brand.email}
+  />
+</Layout>

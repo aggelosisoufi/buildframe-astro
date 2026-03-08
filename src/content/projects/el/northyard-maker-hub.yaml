@@ -1,0 +1,72 @@
+slug: northyard-maker-hub
+featured: false
+title: Northyard Maker Hub
+summary: Φανταστικό έργο επανάχρησης που μετατρέπει κέλυφος αποθήκης σε studio workspaces.
+description:
+  - Το demo σενάριο εστιάζει σε retrofit εργασίες σε φάσεις με συνεχή πρόσβαση στους χώρους.
+  - Το scope και οι μετρήσεις είναι ενδεικτικές τιμές για δοκιμές layout και localization.
+location: Northyard Industrial Zone
+year: '2025'
+category: Μικτή Χρήση
+workType: Επαναχρήση
+cover:
+  image: "@assets/images/northyard-maker-hub/cover/image.jpg"
+  alt: project visual κεντρική εικόνα για Northyard Maker Hub
+highlights:
+  - Στρατηγική retrofit εσωτερικών χώρων σε φάσεις
+  - Πρότυπο πακέτο συντονισμού Η/Μ
+  - Σχέδιο κυκλοφορίας με προτεραιότητα προσβασιμότητας
+infoBlocks:
+  - title: Λεπτομέρειες
+    items:
+      - icon: mdi:warehouse
+        text: 'Συνολική επιφάνεια: 1.480 τ.μ. (ενδεικτικά)'
+      - icon: mdi:calendar-outline
+        text: Παράδοση σε 3 κύματα retrofit
+      - icon: mdi:flash-outline
+        text: Αναβάθμιση ηλεκτρολογικής ραχοκοκαλιάς
+  - title: Χώροι
+    items:
+      - icon: mdi:plus
+        text: 'Ισόγειο: Κοινόχρηστα fabrication studios'
+      - icon: mdi:plus
+        text: 'Πατάρι: Ευέλικτοι χώροι γραφείων'
+      - icon: mdi:plus
+        text: 'Περιμετρικά: Logistics και αποθήκευση'
+  - title: Χαρακτηριστικά
+    items:
+      - icon: mdi:water-outline
+        text: Νέα υδραυλικά δίκτυα (ενδεικτικά)
+      - icon: mdi:air-conditioner
+        text: Ζωνοποιημένος αερισμός και ψύξη
+      - icon: mdi:leaf
+        text: Πακέτο φωτισμού υψηλής απόδοσης
+slider:
+  - image: "@assets/images/northyard-maker-hub/slider/0/image.jpg"
+    alt: Northyard Maker Hub slider 1 project visual
+  - image: "@assets/images/northyard-maker-hub/slider/1/image.jpg"
+    alt: Northyard Maker Hub slider 2 project visual
+  - image: "@assets/images/northyard-maker-hub/slider/2/image.jpg"
+    alt: Northyard Maker Hub slider 3 project visual
+  - image: "@assets/images/northyard-maker-hub/slider/3/image.jpg"
+    alt: Northyard Maker Hub slider 4 project visual
+  - image: "@assets/images/northyard-maker-hub/slider/4/image.jpg"
+    alt: Northyard Maker Hub slider 5 project visual
+  - image: "@assets/images/northyard-maker-hub/slider/5/image.jpg"
+    alt: Northyard Maker Hub slider 6 project visual
+gallery:
+  - image: "@assets/images/northyard-maker-hub/gallery/0/image.jpg"
+    alt: Northyard Maker Hub gallery image 1 project visual
+  - image: "@assets/images/northyard-maker-hub/gallery/1/image.jpg"
+    alt: Northyard Maker Hub gallery image 2 project visual
+  - image: "@assets/images/northyard-maker-hub/gallery/2/image.jpg"
+    alt: Northyard Maker Hub gallery image 3 project visual
+  - image: "@assets/images/northyard-maker-hub/gallery/3/image.jpg"
+    alt: Northyard Maker Hub gallery image 4 project visual
+  - image: "@assets/images/northyard-maker-hub/gallery/4/image.jpg"
+    alt: Northyard Maker Hub gallery image 5 project visual
+  - image: "@assets/images/northyard-maker-hub/gallery/5/image.jpg"
+    alt: Northyard Maker Hub gallery image 6 project visual
+status: published
+updatedAt: '2026-02-28'
+pubDate: '2026-02-20'

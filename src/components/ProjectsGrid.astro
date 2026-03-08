@@ -1,0 +1,219 @@
+---
+import { Image } from "astro:assets";
+import { Icon } from "astro-icon/components";
+import type { ProjectData } from "src/types/content";
+
+interface Props {
+  title: string;
+  intro: string;
+  ctaLabel: string;
+  projects: ProjectData[];
+  headingLevel?: "h1" | "h2";
+  tone?: "header";
+  variant?: "cards" | "tiles";
+  showHeader?: boolean;
+}
+
+const {
+  title,
+  intro,
+  ctaLabel,
+  projects,
+  headingLevel = "h2",
+  tone,
+  variant = "cards",
+  showHeader = true,
+} = Astro.props;
+const HeadingTag = headingLevel;
+const CardHeadingTag = headingLevel === "h1" ? "h2" : "h3";
+const sectionClass = tone === "header" ? "section section--tone" : "section";
+---
+
+<section class={sectionClass} data-reveal>
+  <div class="container stack">
+    {showHeader ? (
+      <div class="stack-tight">
+        <HeadingTag>{title}</HeadingTag>
+        {intro ? <p>{intro}</p> : null}
+      </div>
+    ) : null}
+
+    {variant === "tiles" ? (
+      <div class="projects-tiles">
+        {projects.map((project) => (
+          <article>
+            <a
+              class="project-tile"
+              href={project.href}
+              aria-label={`${ctaLabel}: ${project.title}`}
+            >
+              <div class="project-tile-media">
+                {project.image ? (
+                  <Image src={project.image} alt={project.imageAlt ?? project.title} />
+                ) : (
+                  <span class="project-tile-placeholder">{project.title}</span>
+                )}
+                <span class="project-tile-overlay" aria-hidden="true"></span>
+                <span class="project-tile-content" aria-hidden="true">
+                  <span class="project-tile-title">{project.title}</span>
+                  <span class="project-tile-cta">
+                    {ctaLabel}
+                    <Icon name="mdi:arrow-top-right" />
+                  </span>
+                </span>
+              </div>
+            </a>
+          </article>
+        ))}
+      </div>
+    ) : (
+      <div class="grid grid-3">
+        {projects.map((project) => (
+          <article>
+            <a
+              class="project-card"
+              href={project.href}
+              aria-label={`${ctaLabel}: ${project.title}`}
+            >
+              <div class="project-card-media">
+                {project.image ? (
+                  <Image src={project.image} alt={project.imageAlt ?? project.title} />
+                ) : (
+                  <span class="project-card-placeholder">{project.title}</span>
+                )}
+                <span class="project-card-action" aria-hidden="true">
+                  <span class="project-card-action-ring">
+                    <Icon name="mdi:arrow-top-right" />
+                  </span>
+                </span>
+              </div>
+
+              <CardHeadingTag>{project.title}</CardHeadingTag>
+              <p>{project.summary}</p>
+            </a>
+          </article>
+        ))}
+      </div>
+    )}
+  </div>
+</section>
+
+<style>
+  .projects-tiles {
+    display: grid;
+    gap: 1.4rem;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  }
+
+  .project-tile {
+    display: block;
+    text-decoration: none;
+    outline: none;
+  }
+
+  .project-tile:focus-visible .project-tile-media {
+    outline: 3px solid rgba(242, 163, 58, 0.35);
+    outline-offset: 4px;
+  }
+
+  .project-tile-media {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    border: 1px solid rgba(27, 25, 22, 0.12);
+    background: rgba(27, 25, 22, 0.04);
+  }
+
+  .project-tile-media :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(1);
+    transition: transform 0.6s cubic-bezier(0.2, 0.75, 0.15, 1);
+  }
+
+  .project-tile-placeholder {
+    position: absolute;
+    inset: auto 1.25rem 1.25rem 1.25rem;
+    color: rgba(27, 25, 22, 0.75);
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .project-tile-overlay {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 60% 50%, rgba(0, 0, 0, 0.35), transparent 55%),
+      linear-gradient(180deg, rgba(0, 0, 0, 0.08), rgba(0, 0, 0, 0.55));
+    opacity: 0.35;
+    transition: opacity 0.35s ease;
+  }
+
+  .project-tile-content {
+    position: absolute;
+    inset: auto 0 0 0;
+    padding: 1.15rem 1.15rem 1.1rem;
+    display: grid;
+    gap: 0.6rem;
+    color: #fefcf9;
+  }
+
+  .project-tile-title {
+    font-family: var(--font-display);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-size: 0.95rem;
+    line-height: 1.2;
+    text-shadow: 0 10px 18px rgba(0, 0, 0, 0.35);
+  }
+
+  .project-tile-cta {
+    width: fit-content;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.55rem 0.9rem;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    background: rgba(17, 15, 13, 0.65);
+    backdrop-filter: blur(10px);
+    color: rgba(255, 255, 255, 0.92);
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    transform: translateY(10px);
+    opacity: 0;
+    transition: opacity 0.35s ease, transform 0.35s ease, background 0.35s ease;
+  }
+
+  .project-tile-cta :global(svg) {
+    width: 18px;
+    height: 18px;
+    opacity: 0.9;
+  }
+
+  .project-tile:hover .project-tile-media :global(img),
+  .project-tile:focus-visible .project-tile-media :global(img) {
+    transform: scale(1.05);
+  }
+
+  .project-tile:hover .project-tile-overlay,
+  .project-tile:focus-visible .project-tile-overlay {
+    opacity: 0.55;
+  }
+
+  .project-tile:hover .project-tile-cta,
+  .project-tile:focus-visible .project-tile-cta {
+    opacity: 1;
+    transform: translateY(0);
+    background: rgba(17, 15, 13, 0.75);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .project-tile-media :global(img),
+    .project-tile-overlay,
+    .project-tile-cta {
+      transition: none;
+    }
+  }
+</style>

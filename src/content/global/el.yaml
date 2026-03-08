@@ -1,0 +1,208 @@
+brand:
+  name: Buildframe Construction
+  tagline: Χτίζουμε με ακρίβεια. Παραδίδουμε με υπερηφάνεια.
+  phone: +30 210 456 7890
+  email: info@demo.gr
+  logo: '@assets/images/site/brand/logo.svg'
+  logoAlt: Λογότυπο Buildframe Construction
+  areasServed:
+    - Αθήνα
+    - Νότια Αττική
+    - Κυκλάδες
+seo:
+  title: Buildframe | Κατασκευές & Ανακαινίσεις στην Αθήνα
+  description: >-
+    Κατασκευές, ανακαινίσεις και ενεργειακές αναβαθμίσεις στην Αθήνα με τεχνική
+    μελέτη, επίβλεψη και αξιόπιστη παράδοση έργου.
+  openGraphImage: '@assets/images/site/seo/openGraphImage.jpg'
+  robots:
+    index: true
+    follow: true
+ui:
+  menuLabel: Μενού
+  closeLabel: Κλείσιμο
+  backLabel: Πίσω
+  homeLabel: Αρχική
+  servicesLabel: Υπηρεσίες
+  projectsLabel: Έργα
+  aboutLabel: Σχετικά
+  contactLabel: Επικοινωνία
+  privacyLabel: Πολιτική Απορρήτου
+  calculatorLabel: Υπολογισμός Κόστους
+  viewServiceLabel: Προβολή υπηρεσίας
+  viewProjectLabel: Προβολή έργου
+  requestQuoteLabel: Ζητήστε προσφορά
+  calculatorCtaLabel: Δωρεάν εκτίμηση κόστους
+  contactCtaLabel: Επικοινωνήστε μαζί μας
+  highlightsLabel: Κύρια σημεία
+  galleryLabel: Γκαλερί
+  atAGlanceLabel: Με μια ματιά
+  beforeLabel: Πριν
+  afterLabel: Μετά
+  form:
+    nameLabel: Ονοματεπώνυμο
+    emailLabel: Email
+    phoneLabel: Τηλέφωνο
+    messageLabel: Στοιχεία έργου
+    submitLabel: Αποστολή αιτήματος
+  social:
+    facebookLabel: Facebook
+    facebookHref: https://example.com/social/facebook
+    instagramLabel: Instagram
+    instagramHref: https://example.com/social/instagram
+    linkedinLabel: LinkedIn
+    linkedinHref: https://example.com/social/linkedin
+    youtubeLabel: YouTube
+    youtubeHref: https://example.com/social/youtube
+  mapEmbedUrl: >-
+    https://maps.google.com/maps?q=Athens+Greece&t=m&z=13&output=embed&iwloc=near
+  projectInfoLabel: Πληροφορίες έργου
+  relatedProjectsLabel: Σχετικά έργα
+  showMoreLabel: Δείτε περισσότερα
+  showLessLabel: Λιγότερα
+  galleryControls:
+    close: Κλείσιμο γκαλερί
+    previous: Προηγούμενη εικόνα
+    next: Επόμενη εικόνα
+    open: Άνοιγμα εικόνας
+  serviceImportanceFallback:
+    title: Γιατί είναι σημαντική αυτή η υπηρεσία
+    intro: >-
+      Η σωστή υλοποίηση αυτής της υπηρεσίας προστατεύει την επένδυσή σας,
+      εξασφαλίζει νομική συμμόρφωση και παράγει αποτελέσματα που αντέχουν στον
+      χρόνο.
+  servicesPage:
+    heroImage: '@assets/images/site/ui/servicesPage/heroImage.jpg'
+    heroImageAlt: Επισκόπηση κατασκευαστικού σχεδιασμού και εκτέλεσης εργοταξίου
+    featuresTagline: Επισκόπηση
+    featuresTitle: Εξερευνήστε τις βασικές υπηρεσίες μας
+    featuresSubtitle: >-
+      Κάθε έργο ακολουθεί την ίδια πειθαρχημένη μεθοδολογία: σωστή τεχνική
+      μελέτη, σαφές αντικείμενο και αξιόπιστη επίβλεψη εργοταξίου.
+    mainFeaturesTagline: Η Μέθοδός μας
+    mainFeaturesTitle: Δομημένη παράδοση σε κάθε φάση
+    mainFeaturesFallback: >-
+      Συνδυάζουμε αυστηρό τεχνικό σχεδιασμό με ενεργή παρουσία στο εργοτάξιο για
+      παράδοση εγκαίρως, εντός προϋπολογισμού και σύμφωνα με τις προδιαγραφές.
+    mainBlockImage: '@assets/images/about/ui/servicesPage/mainBlockImage.jpg'
+    mainBlockImageAlt: Τεχνικός σχεδιασμός και συντονισμός έργου
+    benefitsTagline: Οφέλη
+    benefitsTitle: Τι κερδίζετε συνεργαζόμενοι μαζί μας
+    benefitsFallback: >-
+      Προβλέψιμα αποτελέσματα, διαφανής κοστολόγηση και ποιότητα που μπορείτε να
+      βασιστείτε — από την πρώτη συνάντηση έως την τελική παράδοση.
+    benefitsBlockImage: '@assets/images/about/ui/servicesPage/benefitsBlockImage.jpg'
+    benefitsBlockImageAlt: Κατασκευαστικές εργασίες σε εξέλιξη με επαγγελματική επίβλεψη
+    benefits:
+      - title: Σαφές χρονοδιάγραμμα
+        description: Οργάνωση ανά φάση με ορόσημα και συνεχής ενημέρωση προόδου.
+        icon: mdi:clock-outline
+      - title: Έλεγχος κόστους
+        description: >-
+          Διαφανής, αναλυτική κοστολόγηση και τεχνικές αποφάσεις που
+          προστατεύουν τον προϋπολογισμό σε όλη τη διάρκεια του έργου.
+        icon: mdi:currency-eur
+      - title: Ποιότητα κατασκευής
+        description: Άμεση επίβλεψη υλικών, εφαρμογών και συμμόρφωσης σε κάθε φάση.
+        icon: mdi:shield-check-outline
+      - title: Ενιαίος συντονισμός
+        description: >-
+          Μία αρμόδια ομάδα που συντονίζει τα πάντα από τη μελέτη έως την
+          παράδοση.
+        icon: mdi:account-supervisor-circle-outline
+  calculator:
+    stepLabel: Βήμα
+    next: Επόμενο
+    back: Πίσω
+    submit: Αίτημα εκτίμησης
+    startOver: Από την αρχή
+    required: Υποχρεωτικό
+    optional: Προαιρετικό
+    resultTitle: Εκτιμώμενο εύρος κόστους
+    resultHint: >-
+      Ενδεικτική εκτίμηση βάσει των επιλογών σας. Η τελική τιμή επιβεβαιώνεται
+      μετά από αυτοψία και αναλυτική τεχνική μελέτη.
+    formTitle: Στοιχεία επικοινωνίας
+    name: Ονοματεπώνυμο
+    email: Email
+    phone: Τηλέφωνο
+    notes: Σημειώσεις
+    notesPlaceholder: Οτιδήποτε έχει σημασία (χρονοδιάγραμμα, υλικά, ειδικές απαιτήσεις).
+    sending: Αποστολή...
+    sentTitle: Το αίτημα στάλθηκε
+    sentBody: >-
+      Θα επικοινωνήσουμε μαζί σας εντός μιας εργάσιμης ημέρας με τα επόμενα
+      βήματα.
+    errorTitle: Κάτι πήγε στραβά
+    errorBody: Δοκιμάστε ξανά ή επικοινωνήστε απευθείας μαζί μας.
+    steps:
+      propertyType:
+        title: Τύπος ακινήτου
+        description: Επιλέξτε τον χώρο που θέλετε να ανακαινίσετε.
+        options:
+          apartment: Διαμέρισμα
+          house: Μονοκατοικία
+          office: Επαγγελματικός χώρος
+          hotel: Ξενοδοχείο
+      location:
+        title: Περιοχή
+        description: Η μεταφορά και η πρόσβαση επηρεάζουν το τελικό κόστος.
+        options:
+          attica: Αττική
+          cyclades: Κυκλάδες
+          peloponnese: Πελοπόννησος
+          other: Άλλο
+      area:
+        title: Εμβαδόν
+        description: Ορίστε τα τετραγωνικά μέτρα προς ανακαίνιση.
+        label: Τετραγωνικά
+        unit: τ.μ.
+      scope:
+        title: Εύρος ανακαίνισης
+        description: Επιλέξτε το επίπεδο των εργασιών.
+        options:
+          light: Μικρή ανακαίνιση
+          standard: Τυπική ανακαίνιση
+          full: Ολική ανακαίνιση
+      bedrooms:
+        title: Υπνοδωμάτια
+        description: Επιλέξτε αριθμό υπνοδωματίων (ενδεικτικά).
+        label: Υπνοδωμάτια
+      bathrooms:
+        title: Μπάνια
+        description: Επιλέξτε αριθμό μπάνιων (ενδεικτικά).
+        label: Μπάνια
+      kitchen:
+        title: Κουζίνα
+        description: Πόσο εκτεταμένες είναι οι εργασίες κουζίνας;
+        options:
+          none: Χωρίς εργασίες
+          refresh: Ανανέωση
+          replace: Αντικατάσταση
+      flooring:
+        title: Δάπεδα
+        description: Η αντικατάσταση δαπέδων επηρεάζει χρόνο και υλικά.
+        options:
+          keep: Διατήρηση
+          partial: Μερική αντικατάσταση
+          full: Πλήρης αντικατάσταση
+      mep:
+        title: Ηλεκτρολογικά και Υδραυλικά
+        description: Πόσο εκτεταμένες είναι οι αναβαθμίσεις;
+        options:
+          minor: Μικρές
+          partial: Μερικές
+          full: Πλήρεις
+      energy:
+        title: Ενεργειακές αναβαθμίσεις
+        description: 'Προαιρετικά: μόνωση, κουφώματα κ.ά.'
+        options:
+          none: Όχι
+          some: Μερικές
+          full: Πλήρες πακέτο
+      contact:
+        title: Αποτέλεσμα και στοιχεία
+        description: Δείτε την εκτίμηση και στείλτε το αίτημά σας.
+  seoDefaults:
+    primaryKeyword: κατασκευαστική εταιρεία Αθήνα
+    locale: el_GR

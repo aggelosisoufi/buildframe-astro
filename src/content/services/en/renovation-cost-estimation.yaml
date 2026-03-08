@@ -1,0 +1,93 @@
+slug: renovation-cost-estimation
+order: 6
+title: Renovation Cost Estimation
+summary: >-
+  Accurate, itemized renovation estimates that give you a realistic, defensible
+  budget before you commit to a single contractor or material.
+body: >-
+  Before any renovation begins, you deserve a clear, honest picture of costs.
+  Our estimation process captures all relevant scope details — property area,
+  current condition, finish level, system requirements, and delivery timeline —
+  and delivers a transparent, itemized estimate you can use to plan confidently,
+  compare quotes fairly, and make informed decisions at every stage. Our cost
+  calculator provides an instant indicative range, while our detailed estimates
+  are produced after an on-site visit and thorough technical review.
+bullets:
+  - Step-by-step scope capture using our cost calculator
+  - Transparent, itemized cost breakdown by trade and phase
+  - Actionable budget planning with prioritization recommendations
+hero:
+  image: "@assets/images/services/renovation-cost-estimation/hero/image.jpg"
+  alt: Professional workspace with renovation planning notes and laptop
+sections:
+  - eyebrow: Scope & Input
+    title: Accurate cost capture that reflects real construction requirements
+    paragraphs:
+      - >-
+        We gather all relevant project parameters — area, condition, finish quality,
+        MEP requirements, and delivery goals — in a structured input framework.
+        This prevents vague assumptions in early pricing and ensures the estimate
+        is genuinely useful, not just a ballpark guess.
+      - >-
+        By structuring the project scope first, your estimate remains comparable
+        across different scenarios, easy to revise as scope evolves, and defensible
+        when comparing contractor proposals side by side.
+    tone: surface
+    images:
+      - image: "@assets/images/services/renovation-cost-estimation/sections/0/images/0/image.jpg"
+        alt: Project planner creating detailed renovation estimate notes
+      - image: "@assets/images/services/renovation-cost-estimation/sections/0/images/1/image.jpg"
+        alt: Office laptop with renovation budget and planning notes
+    actions:
+      - label: Try the cost calculator
+        href: '/en/calculator'
+        variant: solid
+  - eyebrow: Cost Output & Decision Support
+    title: Clear estimate with cost logic, options, and next steps
+    paragraphs:
+      - >-
+        The output breaks total cost into understandable categories — structural
+        works, MEP, finishes, project management — so you can evaluate alternatives,
+        prioritize scope changes, and understand exactly what drives the numbers
+        without losing technical clarity.
+      - >-
+        You receive a practical budget baseline with clear recommendations for scope
+        prioritization before procurement or contract execution begins. No surprises,
+        no hidden contingencies, and a clear path to getting started with confidence.
+    tone: cream
+    images:
+      - image: "@assets/images/services/renovation-cost-estimation/sections/1/images/0/image.jpg"
+        alt: Investment planning and cost analysis workspace
+      - image: "@assets/images/services/renovation-cost-estimation/sections/1/images/1/image.jpg"
+        alt: Budget planning and renovation cost analysis on laptop
+    actions:
+      - label: Discuss your estimate
+        href: '/en/contact'
+        variant: text
+importance:
+  title: Why accurate early costing matters
+  intro: >-
+    Accurate early costing is the strongest risk-control tool available before
+    renovation execution begins. A vague or underscoped budget leads to financial
+    stress mid-project — and often to compromises on quality that undermine the
+    renovation's value.
+  points:
+    - Prevents under-scoped budgets and expensive mid-project additions.
+    - Improves decision-making between material and finish quality options.
+    - Supports realistic scheduling aligned with your actual financial capacity.
+    - Creates a defensible baseline for comparing and selecting contractors fairly.
+  icon: mdi:check-circle-outline
+gallery:
+  - image: "@assets/images/services/renovation-cost-estimation/gallery/0/image.jpg"
+    alt: Planning notes and cost documentation in professional setting
+  - image: "@assets/images/services/renovation-cost-estimation/gallery/1/image.jpg"
+    alt: Notepad with detailed cost planning notes
+  - image: "@assets/images/services/renovation-cost-estimation/gallery/2/image.jpg"
+    alt: Laptop and budget planning documents
+  - image: "@assets/images/services/renovation-cost-estimation/gallery/3/image.jpg"
+    alt: Financial review and cost analysis workspace
+  - image: "@assets/images/services/renovation-cost-estimation/gallery/4/image.jpg"
+    alt: Renovation estimate analysis and research on screen
+status: published
+updatedAt: '2026-03-03'
+pubDate: '2026-03-03'

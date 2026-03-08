@@ -1,0 +1,124 @@
+---
+import Layout from "src/layouts/Layout.astro";
+import Metadata from "src/components/Metadata.astro";
+import Header from "src/components/Header.astro";
+import Footer from "src/components/Footer.astro";
+import AboutStory from "src/components/AboutStory.astro";
+
+import {
+  getAbout,
+  getNavigation,
+  getServices,
+  getSiteSettings,
+  mapServiceSummary,
+} from "src/lib/content";
+
+const locale = (Astro.currentLocale ?? "en") as "en" | "el";
+const settings = await getSiteSettings(locale);
+const about = await getAbout(locale);
+if (!about) {
+  return Astro.redirect(`/${locale}`);
+}
+const navigation = await getNavigation(locale);
+const services = await getServices(locale, { publishedOnly: true });
+const homeLabel = settings.ui.homeLabel;
+
+const servicesSorted = services
+  .slice()
+  .sort((a, b) => (a.data.order ?? 0) - (b.data.order ?? 0));
+const serviceSummaries = servicesSorted.map((entry) =>
+  mapServiceSummary(entry, locale),
+);
+
+const footerNav = settings.footer.navigation;
+const socialLinks = [
+  { name: "mdi:facebook", href: settings.ui.social.facebookHref, label: settings.ui.social.facebookLabel },
+  { name: "mdi:instagram", href: settings.ui.social.instagramHref, label: settings.ui.social.instagramLabel },
+  { name: "mdi:linkedin", href: settings.ui.social.linkedinHref, label: settings.ui.social.linkedinLabel },
+  { name: "mdi:youtube", href: settings.ui.social.youtubeHref, label: settings.ui.social.youtubeLabel },
+];
+
+const footerBadges = settings.footer.badges;
+
+const footerTitles = settings.footer.titles;
+
+const seo = {
+  title: `${about?.title ?? settings.pages.about.title} | ${settings.brand.name}`,
+  description: about?.intro ?? settings.pages.about.intro,
+  siteName: settings.brand.name,
+  openGraphImage: settings.seo.openGraphImage,
+  robots: settings.seo.robots,
+};
+---
+
+<Layout>
+  <head slot="head">
+    <Metadata seo={seo} />
+  </head>
+
+  <Header
+    brandName={settings.brand.name}
+    brandTagline={settings.brand.tagline}
+    brandLogo={settings.brand.logo}
+    brandLogoAlt={settings.brand.logoAlt}
+    homeHref={`/${locale}`}
+    navItems={navigation.items}
+    services={serviceSummaries}
+    cta={navigation.cta}
+    menuLabel={settings.ui.menuLabel}
+    closeLabel={settings.ui.closeLabel}
+  />
+
+  <main>
+    <AboutStory
+      heroImage={about.heroImage}
+      heroImageAlt={about.heroImageAlt}
+      heroEyebrow={about.title}
+      heroBreadcrumbHomeLabel={homeLabel}
+      heroBreadcrumbHomeHref={`/${locale}`}
+      heroBreadcrumbCurrentLabel={about.title}
+      heroTitle={about.heroTitle}
+      heroParagraphs={about.heroParagraphs}
+      swipeImage={about.swipeImage}
+      swipeImageAlt={about.swipeImageAlt}
+      mottoEyebrow={about.mottoEyebrow}
+      mottoTitle={about.mottoTitle}
+      mottoText={about.mottoText}
+      statsTitle={about.statsTitle}
+      stats={about.stats}
+      founderEyebrow={about.founderEyebrow}
+      founderTitle={about.founderTitle}
+      founderText={about.founderText}
+      founderName={about.founderName}
+      founderRole={about.founderRole}
+      founderImage={about.founderImage}
+      founderImageAlt={about.founderImageAlt}
+      actionImage={about.actionImage}
+      actionImageAlt={about.actionImageAlt}
+      actionEyebrow={about.actionEyebrow}
+      actionTitle={about.actionTitle}
+      actionText={about.body}
+      actionPoints={about.actionPoints}
+    />
+  </main>
+
+  <Footer
+    brandName={settings.brand.name}
+    tagline={settings.footer.tagline}
+    brandLogo={settings.brand.logo}
+    brandLogoAlt={settings.brand.logoAlt}
+    note={settings.footer.note}
+    navigation={footerNav}
+    quickLinksTitle={footerTitles.quickLinks}
+    servicesTitle={footerTitles.services}
+    certificationsTitle={footerTitles.certifications}
+    creditPrefix={settings.footer.creditPrefix}
+    creditLabel={settings.footer.creditLabel}
+    creditHref={settings.footer.creditHref}
+    socialLinks={socialLinks}
+    badges={footerBadges}
+    services={serviceSummaries}
+    phone={settings.brand.phone}
+    email={settings.brand.email}
+  />
+</Layout>

@@ -1,0 +1,157 @@
+---
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+
+interface Props {
+  id?: string;
+  title: string;
+  description: string;
+  speed?: number;
+  gap?: number;
+  width?: number;
+  images: ImageMetadata[];
+  imageAlts: string[];
+}
+
+const {
+  id = "about",
+  title,
+  description,
+  speed = 140,
+  gap = 28,
+  width = 360,
+  images,
+  imageAlts,
+} = Astro.props as Props;
+---
+
+<section id={id} class="section home-about" data-home-about>
+  <div class="container stack">
+    <div class="stack-tight home-about-head">
+      <h2>{title}</h2>
+      <p>{description}</p>
+    </div>
+  </div>
+
+  <div class="home-about-slider">
+    <ul
+      class="home-about-track"
+      data-home-about-track
+      style={`--scroll-speed: ${speed}s; --gap: ${gap}px; --item-width: ${width}px`}
+    >
+      {images.map((image, index) => (
+        <li data-home-about-base-item>
+          <Image
+            src={image}
+            alt={imageAlts[index] ?? title}
+            widths={[260, 420, 640, 820]}
+            sizes="(max-width: 720px) 42vw, 300px"
+            format="webp"
+            loading="lazy"
+            decoding="async"
+          />
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<script>
+  const tracks = Array.from(
+    document.querySelectorAll<HTMLUListElement>("[data-home-about-track]"),
+  );
+
+  tracks.forEach((track) => {
+    if (track.dataset.scrollerReady === "true") return;
+    track.dataset.scrollerReady = "true";
+
+    const baseItems = Array.from(track.children);
+    if (!baseItems.length) return;
+
+    const fillTrack = () => {
+      const style = window.getComputedStyle(track);
+      const itemWidth = Number.parseInt(style.getPropertyValue("--item-width"), 10) || 360;
+      const gap = Number.parseInt(style.getPropertyValue("--gap"), 10) || 28;
+      const viewportWidth = window.innerWidth;
+      const visibleCount = Math.ceil(viewportWidth / (itemWidth + gap));
+      const repeatCount = Math.max(2, visibleCount * 2);
+
+      track.innerHTML = "";
+      for (let repeatIndex = 0; repeatIndex < repeatCount; repeatIndex += 1) {
+        baseItems.forEach((item) => {
+          track.appendChild(item.cloneNode(true));
+        });
+      }
+    };
+
+    fillTrack();
+    window.addEventListener("resize", fillTrack);
+  });
+</script>
+
+<style>
+  .home-about {
+    background:
+      radial-gradient(circle at 10% 20%, rgba(255, 255, 255, 0.78), transparent 45%),
+      linear-gradient(180deg, var(--color-cream), #f1e8dc 55%, #ece0d0);
+  }
+
+  .home-about-head {
+    text-align: center;
+    justify-items: center;
+  }
+
+  .home-about-head p {
+    max-width: 68ch;
+  }
+
+  .home-about-slider {
+    width: 100%;
+    overflow: hidden;
+    margin-top: clamp(1.1rem, 2vw, 2rem);
+  }
+
+  .home-about-track {
+    display: flex;
+    flex-direction: row;
+    gap: var(--gap, 28px);
+    width: max-content;
+    animation: home-about-scroll var(--scroll-speed, 90s) linear infinite;
+    padding: 0;
+    margin: 0;
+  }
+
+  .home-about-track li {
+    list-style: none;
+    flex: 0 0 auto;
+    width: clamp(210px, 28vw, var(--item-width, 360px));
+    border: 1px solid rgba(27, 25, 22, 0.14);
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.78);
+    box-shadow: 0 20px 36px rgba(19, 16, 14, 0.14);
+  }
+
+  .home-about-track :global(img) {
+    width: 100%;
+    height: clamp(160px, 22vw, 250px);
+    display: block;
+    object-fit: cover;
+  }
+
+  @keyframes home-about-scroll {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .home-about-track {
+      animation: none;
+      width: 100%;
+      overflow-x: auto;
+    }
+  }
+</style>

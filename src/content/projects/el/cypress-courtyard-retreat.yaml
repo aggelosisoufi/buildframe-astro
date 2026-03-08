@@ -1,0 +1,90 @@
+slug: cypress-courtyard-retreat
+status: published
+updatedAt: '2026-02-28'
+pubDate: '2026-02-20'
+featured: true
+title: Cypress Courtyard Retreat
+summary: Φανταστικό concept φιλοξενίας με αυλή, για πλήρες demo περιεχομένου και media.
+description:
+  - >-
+    Η καταγραφή δείχνει πώς το εκτενές κείμενο, τα icons και οι gallery ενότητες
+    αποδίδονται στο template έργου.
+  - >-
+    Οι εικόνες είναι αποκλειστικά project visuals και δεν συνδέονται με
+    πραγματικούς πελάτες ή δημιουργούς.
+location: Cypress Valley
+year: '2024'
+category: Φιλοξενία
+workType: Ανακαίνιση
+highlights:
+  - Σχεδιασμός σταδιακής παράδοσης δωματίων
+  - Ανθεκτική παλέτα υλικών για υψηλή χρήση
+  - Ενιαία οπτική ταυτότητα σε εσωτερικούς και εξωτερικούς χώρους
+cover:
+  image: '@assets/images/cypress-courtyard-retreat/cover/image.jpg'
+  alt: project visual κεντρική εικόνα για Cypress Courtyard Retreat
+slider:
+  - image: '@assets/images/cypress-courtyard-retreat/slider/0/image.jpg'
+    alt: Cypress Courtyard Retreat slider 1 project visual
+  - image: '@assets/images/cypress-courtyard-retreat/slider/1/image.jpg'
+    alt: Cypress Courtyard Retreat slider 2 project visual
+  - image: '@assets/images/cypress-courtyard-retreat/slider/2/image.jpg'
+    alt: Cypress Courtyard Retreat slider 3 project visual
+  - image: '@assets/images/cypress-courtyard-retreat/slider/3/image.jpg'
+    alt: Cypress Courtyard Retreat slider 4 project visual
+  - image: '@assets/images/cypress-courtyard-retreat/slider/4/image.jpg'
+    alt: Cypress Courtyard Retreat slider 5 project visual
+  - image: '@assets/images/cypress-courtyard-retreat/slider/5/image.jpg'
+    alt: Cypress Courtyard Retreat slider 6 project visual
+gallery:
+  - image: '@assets/images/cypress-courtyard-retreat/gallery/0/image.jpg'
+    alt: Cypress Courtyard Retreat gallery image 1 project visual
+    isBefore: false
+    isAfter: false
+  - image: '@assets/images/cypress-courtyard-retreat/gallery/1/image.jpg'
+    alt: Cypress Courtyard Retreat gallery image 2 project visual
+    isBefore: false
+    isAfter: false
+  - image: '@assets/images/cypress-courtyard-retreat/gallery/2/image.jpg'
+    alt: Cypress Courtyard Retreat gallery image 3 project visual
+    isBefore: false
+    isAfter: false
+  - image: '@assets/images/cypress-courtyard-retreat/gallery/3/image.jpg'
+    alt: Cypress Courtyard Retreat gallery image 4 project visual
+    isBefore: false
+    isAfter: false
+  - image: '@assets/images/cypress-courtyard-retreat/gallery/4/image.jpg'
+    alt: Cypress Courtyard Retreat gallery image 5 project visual
+    isBefore: false
+    isAfter: false
+  - image: '@assets/images/cypress-courtyard-retreat/gallery/5/image.jpg'
+    alt: Cypress Courtyard Retreat gallery image 6 project visual
+    isBefore: false
+    isAfter: false
+beforeAfter:
+  discriminant: false
+infoBlocks:
+  - title: Λεπτομέρειες
+    items:
+      - icon: mdi:ruler-square
+        text: 'Χωρητικότητα: 28 δωμάτια (ενδεικτικά)'
+      - icon: mdi:map-outline
+        text: 'Εμβαδόν οικοπέδου: 2.050 τ.μ. (ενδεικτικά)'
+      - icon: mdi:calendar-outline
+        text: Διατήρηση περιόδου λειτουργίας κατά τις εργασίες
+  - title: Χώροι
+    items:
+      - icon: mdi:plus
+        text: 'Αυλή: Κοινόχρηστο lounge και εστίαση'
+      - icon: mdi:plus
+        text: 'Δωμάτια: Αναβαθμίσεις λουτρών και τελειωμάτων'
+      - icon: mdi:plus
+        text: 'Ζώνη υποστήριξης: Back-of-house λειτουργίες'
+  - title: Χαρακτηριστικά
+    items:
+      - icon: mdi:shield-check-outline
+        text: Ενδεικτικό πακέτο πυρασφάλειας
+      - icon: mdi:air-conditioner
+        text: Στρατηγική κλιματισμού ανά δωμάτιο
+      - icon: mdi:leaf
+        text: Αποδοτικός έλεγχος νερού και φωτισμού

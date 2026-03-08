@@ -1,0 +1,35 @@
+tagline: Building quality homes and spaces across Greece since 2009.
+note: 'Demo website. All company names, persons, projects, and contact details are entirely fictional and used for presentation purposes only.'
+titles:
+  quickLinks: Quick Links
+  services: Service Lines
+  certifications: Certifications
+creditPrefix: Built by
+creditLabel: Angelos Isoufi
+creditHref: https://www.linkedin.com/in/aggelosisoufi/
+badges:
+  - ISO 9001:2015
+  - ISO 14001:2015
+  - ΚΕΔΕ Certified
+navigation:
+  - key: home
+    label: Homepage
+    href: /en
+  - key: about
+    label: About the company
+    href: /en/about
+  - key: services
+    label: All services
+    href: /en/services
+  - key: projects
+    label: Project portfolio
+    href: /en/projects
+  - key: calculator
+    label: Cost Calculator
+    href: /en/calculator
+  - key: contact
+    label: Contact page
+    href: /en/contact
+  - key: privacy
+    label: Privacy policy
+    href: /en/privacy

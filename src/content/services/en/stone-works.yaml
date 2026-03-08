@@ -1,0 +1,88 @@
+slug: stone-works
+order: 2
+title: Stone Works & Stone Constructions
+summary: >-
+  Traditional and contemporary stonework that gives your property lasting
+  character, exceptional curb appeal, and Mediterranean authenticity.
+body: >-
+  Our stone construction team combines generations of Mediterranean craftsmanship
+  with modern structural engineering standards. Whether you need a stone-clad
+  facade, perimeter walls, garden features, retaining structures, or a full stone
+  exterior — we select the right materials and techniques for your site, climate,
+  and aesthetic vision. Stone is one of the most enduring building materials
+  available. When executed with precision, it defines a property's character for
+  generations and requires minimal maintenance over its lifetime.
+bullets:
+  - Stone facades, cladding, and exterior walls
+  - Retaining walls, garden structures, and landscaping features
+  - Expert material selection and traditional craftsmanship
+hero:
+  image: "@assets/images/services/stone-works/hero/image.jpg"
+  alt: Traditional stone house facade with Mediterranean character
+sections:
+  - eyebrow: Design & Material Selection
+    title: Stone structures designed for your site and vision
+    paragraphs:
+      - >-
+        We define the geometry, stone type, jointing method, and surface treatment
+        based on your property's climate, orientation, and intended use. The goal is
+        a strong, distinctive visual identity combined with structural durability that
+        requires no compromise between beauty and performance.
+      - >-
+        From facade cladding to garden perimeter walls, every connection point and
+        drainage detail is studied before work begins — so the final result is consistent,
+        structurally sound, and free of the defects that plague poorly planned stonework.
+    tone: surface
+    images:
+      - image: "@assets/images/services/stone-works/sections/0/images/0/image.jpg"
+        alt: Natural stone texture and precision masonry pattern
+        caption: Material selection and texture control ensure long-term consistency.
+    actions:
+      - label: View our project portfolio
+        href: '/en/projects'
+        variant: text
+  - eyebrow: Craftsmanship & Execution
+    title: On-site workmanship with structural consistency throughout
+    paragraphs:
+      - >-
+        The build phase combines traditional stone craftsmanship with strict technical
+        supervision. We monitor line control, anchoring points, moisture management,
+        and finish quality at every stage to ensure the stonework meets both structural
+        and aesthetic standards.
+      - >-
+        The outcome is a visually coherent, weather-resistant stone structure that
+        enhances your property's character and market value while performing reliably
+        across all elevations and outdoor surfaces for decades to come.
+    tone: cream
+    images:
+      - image: "@assets/images/services/stone-works/sections/1/images/0/image.jpg"
+        alt: Precise stone cladding alignment during installation
+      - image: "@assets/images/services/stone-works/sections/1/images/1/image.jpg"
+        alt: Completed stone house exterior showcasing craftsmanship
+importance:
+  title: Why quality stonework matters
+  intro: >-
+    Stone construction affects both the structural resilience and the architectural
+    identity of your property. Correct planning and skilled execution prevent costly
+    defects and protect long-term value — poor stonework is expensive to repair and
+    visually unforgiving.
+  points:
+    - Improves envelope durability and weather resistance in demanding Mediterranean conditions.
+    - Raises property character and perceived architectural quality significantly.
+    - Reduces future maintenance costs caused by poor detailing or incorrect material selection.
+    - Ensures a visually consistent finish across all facades and landscape structures.
+  icon: mdi:check-circle-outline
+gallery:
+  - image: "@assets/images/services/stone-works/gallery/0/image.jpg"
+    alt: Authentic stone construction craftsmanship
+  - image: "@assets/images/services/stone-works/gallery/1/image.jpg"
+    alt: Natural stone texture and surface quality
+  - image: "@assets/images/services/stone-works/gallery/2/image.jpg"
+    alt: Detailed masonry wall pattern
+  - image: "@assets/images/services/stone-works/gallery/3/image.jpg"
+    alt: Stone facade finish quality
+  - image: "@assets/images/services/stone-works/gallery/4/image.jpg"
+    alt: Completed stone house exterior
+status: published
+updatedAt: '2026-03-03'
+pubDate: '2026-03-03'

@@ -1,0 +1,138 @@
+---
+import { SEO } from "astro-seo";
+import { getGlobal } from "src/lib/content";
+import type { SeoData } from "src/types/content";
+
+export interface Props {
+  seo: SeoData;
+}
+
+const { seo } = Astro.props;
+const locale = (Astro.currentLocale ?? "en") as "en" | "el";
+const globalContent = await getGlobal(locale);
+const homeLabel = globalContent?.ui?.homeLabel ?? "Home";
+const localeToOg: Record<string, string> = {
+  en: "en_US",
+  el: "el_GR",
+};
+const localeToSchema: Record<string, string> = {
+  en: "en-US",
+  el: "el-GR",
+};
+
+const defaultSiteUrl = "https://buildframe-astro-private.vercel.app";
+const siteUrl = (Astro.site?.toString() ?? defaultSiteUrl).replace(/\/$/, "");
+const siteRootUrl = new URL("/", siteUrl).toString();
+const canonicalUrl = new URL(seo.canonical ?? Astro.url.pathname, siteUrl).toString();
+const toAbsoluteUrl = (path: string) => new URL(path, siteUrl).toString();
+
+const ogImageUrl =
+  typeof seo.openGraphImage === "string"
+    ? seo.openGraphImage
+    : seo.openGraphImage?.src;
+const ogImageAbsoluteUrl = ogImageUrl ? new URL(ogImageUrl, siteUrl).toString() : undefined;
+const openGraph = ogImageUrl
+  ? {
+      basic: {
+        title: seo.title,
+        type: "website",
+        image: ogImageAbsoluteUrl,
+        url: canonicalUrl,
+      },
+      optional: {
+        description: seo.description,
+        locale: localeToOg[locale] ?? locale,
+        siteName: seo.siteName ?? seo.title,
+      },
+      image: {
+        url: ogImageAbsoluteUrl,
+        width: 1200,
+        height: 630,
+        alt: `${seo.siteName ?? "Buildframe Construction"} Open Graph image`,
+      },
+    }
+  : undefined;
+
+const pathWithoutLocale = Astro.url.pathname.replace(/^\/(en|el)(?=\/|$)/, "") || "/";
+const localePath = (lang: "en" | "el") =>
+  pathWithoutLocale === "/" ? `/${lang}/` : `/${lang}${pathWithoutLocale}`;
+const hreflangs = [
+  { lang: "en", url: toAbsoluteUrl(localePath("en")) },
+  { lang: "el", url: toAbsoluteUrl(localePath("el")) },
+  { lang: "x-default", url: toAbsoluteUrl("/el/") },
+];
+
+const pathSegments = Astro.url.pathname
+  .split("/")
+  .filter(Boolean)
+  .filter((seg) => seg !== "en" && seg !== "el");
+
+const breadcrumbItems = [
+  {
+    "@type": "ListItem",
+    position: 1,
+    name: homeLabel,
+    item: toAbsoluteUrl(`/${locale}/`),
+  },
+  ...pathSegments.map((segment, index) => ({
+    "@type": "ListItem",
+    position: index + 2,
+    name: segment
+      .replace(/-/g, " ")
+      .replace(/\b\w/g, (char) => char.toUpperCase()),
+    item: toAbsoluteUrl(`/${locale}/${pathSegments.slice(0, index + 1).join("/")}`),
+  })),
+];
+
+const isHome = pathSegments.length === 0;
+const webSiteSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: seo.siteName ?? "Buildframe Construction",
+  url: siteRootUrl,
+  description: seo.description,
+};
+const webPageSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  name: seo.title,
+  description: seo.description,
+  url: canonicalUrl,
+  inLanguage: localeToSchema[locale] ?? locale,
+};
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: breadcrumbItems,
+};
+
+const schemaList = isHome ? [webSiteSchema, breadcrumbSchema] : [webPageSchema, breadcrumbSchema];
+---
+
+<SEO
+  title={seo.title}
+  description={seo.description}
+  canonical={canonicalUrl}
+  noindex={seo.robots?.index === false}
+  nofollow={seo.robots?.follow === false}
+  openGraph={openGraph}
+  twitter={{
+    card: "summary_large_image",
+    title: seo.title,
+    description: seo.description,
+    image: ogImageAbsoluteUrl,
+    imageAlt: `${seo.siteName ?? "Buildframe Construction"} social preview image`,
+  }}
+  extend={{
+    link: [{ rel: "sitemap", href: "/sitemap-index.xml" }],
+    meta: [{ name: "author", content: seo.siteName ?? "Buildframe Construction" }],
+  }}
+/>
+
+{hreflangs.map(({ lang, url }) => (
+  <link rel="alternate" hreflang={lang} href={url} />
+))}
+
+{schemaList.map((schema) => (
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />
+))}

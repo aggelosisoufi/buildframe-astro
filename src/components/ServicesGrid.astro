@@ -1,0 +1,54 @@
+---
+import { Image } from "astro:assets";
+import type { ServiceData } from "src/types/content";
+
+interface Props {
+  title: string;
+  intro: string;
+  ctaLabel: string;
+  services: ServiceData[];
+  headingLevel?: "h1" | "h2";
+  tone?: "header";
+}
+
+const {
+  title,
+  intro,
+  ctaLabel,
+  services,
+  headingLevel = "h2",
+  tone,
+} = Astro.props;
+const HeadingTag = headingLevel;
+const CardHeadingTag = headingLevel === "h1" ? "h2" : "h3";
+const sectionClass = tone === "header" ? "section section--tone" : "section";
+---
+
+<section class={sectionClass} data-reveal>
+  <div class="container stack">
+    <div class="stack-tight">
+      <HeadingTag>{title}</HeadingTag>
+      <p>{intro}</p>
+    </div>
+
+    <div class="grid grid-3">
+      {services.map((service) => (
+        <article class="service-card">
+          <div class="project-card-media">
+            {service.image ? (
+              <Image src={service.image} alt={service.imageAlt ?? service.title} />
+            ) : (
+              <span>{service.title}</span>
+            )}
+          </div>
+          <CardHeadingTag>{service.title}</CardHeadingTag>
+          <p>{service.summary}</p>
+          <a class="link-arrow" href={service.href}>
+            {ctaLabel}
+            <span aria-hidden="true">-&gt;</span>
+          </a>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

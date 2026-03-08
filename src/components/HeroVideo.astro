@@ -1,0 +1,256 @@
+---
+interface Props {
+  eyebrow: string;
+  title: string;
+  text: string;
+  primaryCta: { label: string; href: string };
+  secondaryCta: { label: string; href: string };
+  videoSrc: string;
+}
+
+const {
+  eyebrow,
+  title,
+  text,
+  primaryCta,
+  secondaryCta,
+  videoSrc,
+} = Astro.props;
+---
+
+<section class="hero" data-hero>
+  <div class="hero-media" aria-hidden="true">
+    <video
+      class="hero-video"
+      autoplay
+      muted
+      loop
+      playsinline
+      preload="metadata"
+      aria-hidden="true"
+    >
+      <source
+        src={videoSrc}
+        type="video/mp4"
+        media="(prefers-reduced-motion: no-preference)"
+      />
+    </video>
+
+    <div class="hero-overlay" aria-hidden="true"></div>
+  </div>
+
+  <div class="container hero-content">
+    {/* Glass wrapper (blur/background) */}
+    <div class="hero-copy hero-glass">
+      {/* Inner frame (top/bottom long + short vertical ticks) */}
+      <div class="hero-frame">
+        <span class="eyebrow">{eyebrow}</span>
+        <h1>{title}</h1>
+        <p>{text}</p>
+      </div>
+    </div>
+
+    {/* Buttons OUTSIDE the framed glass, as requested */}
+    <div class="hero-actions">
+      <a class="btn" href={primaryCta.href}>{primaryCta.label}</a>
+      <a class="btn" href={secondaryCta.href}>{secondaryCta.label}</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    text-align: center;
+    color: #f9f4ed;
+    overflow: hidden;
+  }
+
+  .hero-media {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background-color: #0c0b0a;
+  }
+
+  .hero-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 2;
+  }
+
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    background:
+      linear-gradient(140deg, rgba(9, 8, 7, 0.75), rgba(9, 8, 7, 0.2) 60%),
+      radial-gradient(circle at 70% 0%, rgba(231, 223, 213, 0.2), transparent 55%);
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 4;
+    display: grid;
+    gap: 1.8rem;
+    padding: clamp(8rem, 18vh, 12rem) 0 6rem;
+    justify-items: center;
+    animation: hero-rise 0.9s ease-out;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  /* OUTER: blur + glass background */
+  .hero-glass {
+    position: relative;
+    padding: 60px 80px;
+    background: rgba(12, 11, 10, 0.26);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    box-shadow: 0 0 22px rgba(12, 11, 10, 0.55);
+    width: 100%;
+    max-width: 900px;
+    box-sizing: border-box;
+    margin: 0;
+  }
+
+  /* INNER: content spacing */
+  .hero-frame {
+    position: relative;
+    display: grid;
+    gap: 1.1rem;
+    padding: 18px 20px;
+    max-width: 100%;
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+    word-break: normal;
+    box-sizing: border-box;
+  }
+
+  /* Draw: top and bottom lines only */
+  .hero-frame::before {
+    content: "";
+    position: absolute;
+
+    /* Controls how far the frame sits outside the inner content */
+    inset: -14px -18px;
+
+    --frame-color: rgba(255, 255, 255, 0.75);
+    --frame-thickness: 2px;
+
+    background:
+      /* TOP long line */
+      linear-gradient(var(--frame-color), var(--frame-color))
+        top center / 100% var(--frame-thickness) no-repeat,
+
+      /* BOTTOM long line */
+      linear-gradient(var(--frame-color), var(--frame-color))
+        bottom center / 100% var(--frame-thickness) no-repeat;
+
+    pointer-events: none;
+  }
+
+  /* Typography inside frame */
+  .hero-frame .eyebrow {
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    opacity: 0.9;
+  }
+
+  .hero-frame h1 {
+    font-weight: 300;
+    display: inline-block;
+  }
+
+  .hero-frame p {
+    color: rgba(249, 244, 237, 0.82);
+  }
+
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: center;
+  }
+
+  .hero .btn {
+    background: #ffffff;
+    color: #1b1916;
+    text-transform: none;
+  }
+
+  .hero .btn:hover {
+    background: #ffffff;
+    color: #ebab46;
+  }
+
+  .hero .btn-outline:hover {
+    background: rgba(255, 255, 255, 0.12);
+  }
+
+  .hero .btn-outline {
+    color: #f9f4ed;
+    border-color: rgba(255, 255, 255, 0.7);
+    background: transparent;
+    text-transform: none;
+    letter-spacing: 0.06em;
+  }
+
+  @media (min-width: 960px) {
+    .hero-content {
+      gap: 2.4rem;
+    }
+  }
+
+  @media (max-width: 700px) {
+    .hero-frame h1 {
+      font-size: clamp(1.7rem, 7vw, 2.4rem);
+      line-height: 1.15;
+    }
+
+    .hero-frame p {
+      font-size: 0.95rem;
+    }
+
+    .hero-glass {
+      padding: 24px 16px;
+      max-width: calc(100vw - 2rem);
+      margin: 0 auto;
+    }
+
+    .hero-frame {
+      padding: 12px 10px;
+    }
+
+    .hero-frame::before {
+      inset: -8px -4px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-video {
+      display: none;
+    }
+
+    .hero-content {
+      animation: none;
+    }
+  }
+
+  @keyframes hero-rise {
+    from {
+      transform: translateY(16px);
+    }
+    to {
+      transform: translateY(0);
+    }
+  }
+</style>
